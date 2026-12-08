@@ -24,7 +24,10 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   async headers() {
-    return [{ source: '/(.*)', headers: securityHeaders }];
+    // Vistas previas de Vercel: fuera de Google para no competir con el dominio real
+    const preview = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production';
+    const headers = preview ? [...securityHeaders, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : securityHeaders;
+    return [{ source: '/(.*)', headers }];
   },
   async redirects() {
     // URLs de la web anterior que Google tiene indexadas: se conservan con 301.

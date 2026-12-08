@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: 'Close Hermetic · Cerramientos de terraza y cerrajería metálica en Madrid',
     description: site.description,
   },
-  robots: { index: true, follow: true },
+  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
   formatDetection: { telephone: false },
 };
 

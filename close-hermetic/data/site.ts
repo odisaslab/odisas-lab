@@ -11,6 +11,8 @@ export const site = {
   legalBrand: 'Grupo Close Hermetic',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://closehermetic.es').replace(/\/$/, ''),
   locale: 'es_ES',
+  /** Las vistas previas de Vercel (y cualquier entorno que no sea producción) no se indexan. */
+  indexable: !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production',
   tagline: 'Cerramientos de aluminio y cerrajería metálica en Humanes de Madrid',
   description:
     'Pérgolas bioclimáticas, techos móviles, cortinas de cristal y cerrajería metálica a medida. Oficina y taller en Humanes de Madrid. Pide tu presupuesto.',
