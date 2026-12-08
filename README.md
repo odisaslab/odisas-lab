@@ -262,3 +262,19 @@ Cada vez que cambies un color, comprueba que sigue cumpliendo:
 ```bash
 python3 scripts/auditoria-contraste.py
 ```
+
+## Proyectos de clientes
+
+### Grupo Close Hermetic (`close-hermetic/`)
+
+Web completa para Close Hermetic (cerramientos de aluminio y cerrajería metálica, Humanes de
+Madrid). Es un proyecto Next.js independiente, con su propio `package.json`:
+
+```bash
+cd close-hermetic
+npm install
+npm run dev   # http://localhost:3100
+```
+
+Auditoría, estrategia, informe final y datos pendientes del cliente en `close-hermetic/docs/`.
+El `tsconfig.json` de la raíz excluye esta carpeta para que las dos builds no se mezclen.
