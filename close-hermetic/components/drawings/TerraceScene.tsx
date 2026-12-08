@@ -42,7 +42,7 @@ const drops = Array.from({ length: 70 }, (_, i) => ({ x: rand(i, 1) * 820 - 10, 
 const flakes = Array.from({ length: 46 }, (_, i) => ({ x: rand(i, 4) * 820, y: rand(i, 5) * 600, r: 1.4 + rand(i, 6) * 2 }));
 const stars = Array.from({ length: 34 }, (_, i) => ({ x: rand(i, 7) * 800, y: rand(i, 8) * 330, r: 0.6 + rand(i, 9) * 1.3, d: rand(i, 10) * 3 }));
 
-function SceneSvg() {
+export function SceneSvg() {
   return (
     <svg viewBox="0 0 800 600" className="block h-auto w-full" aria-hidden preserveAspectRatio="xMidYMid slice">
       <defs>

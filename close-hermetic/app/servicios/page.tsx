@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { services } from '@/data/services';
 import { pageMetadata } from '@/lib/seo';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { ServiceDrawing, hoverClass } from '@/components/drawings/ServiceDrawing';
+import { ServiceDrawing } from '@/components/drawings/ServiceDrawing';
 import { FinalCta } from '@/components/sections/FinalCta';
 
 export const metadata: Metadata = pageMetadata({
@@ -34,10 +34,10 @@ export default function ServicesPage() {
               <Link
                 href={`/servicios/${s.slug}`}
                 data-play
-                className={`group grid items-center gap-8 md:grid-cols-2 md:gap-16 ${hoverClass[s.slug]}`}
+                className="group grid items-center gap-8 md:grid-cols-2 md:gap-16"
               >
-                <div className={`bg-paper p-6 md:p-10 ${i % 2 ? 'md:order-2' : ''}`}>
-                  <ServiceDrawing slug={s.slug} className="w-full text-steel" />
+                <div className={`overflow-hidden transition-transform duration-500 group-hover:-translate-y-1 ${i % 2 ? 'md:order-2' : ''}`}>
+                  <ServiceDrawing slug={s.slug} className="h-auto w-full" />
                 </div>
                 <div>
                   <h2 className="display t-2">{s.name}</h2>

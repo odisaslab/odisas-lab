@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { services } from '@/data/services';
+import { AluminiumProfile, ForgedScroll } from '@/components/drawings/MaterialArt';
 
 const points = [
   {
@@ -39,12 +40,13 @@ export function Difference() {
 
         {/* Dos materiales, dos oficios */}
         <div className="relative mt-12 grid gap-4 md:mt-16 md:grid-cols-2">
-          <div data-reveal data-play className="mat-aluminio sheen flex min-h-[22rem] flex-col p-7 text-ink md:min-h-[28rem] md:p-10">
+          <div data-reveal data-play className="mat-aluminio sheen relative flex min-h-[24rem] flex-col overflow-hidden p-7 text-ink md:min-h-[30rem] md:p-10">
             <p className="label text-[#3d4347]">Cerramientos</p>
-            <p aria-hidden className="display mt-auto text-[clamp(3.2rem,2rem+5vw,6.5rem)] leading-[0.9] tracking-[-0.04em] text-ink/90 [text-shadow:0_1px_0_rgb(255_255_255/0.7)]">
+            <AluminiumProfile className="al-float pointer-events-none absolute right-[3%] top-[5%] w-[46%] max-w-[19rem] drop-shadow-[0_20px_25px_rgb(26_29_32/0.25)]" />
+            <p aria-hidden className="display relative mt-auto text-[clamp(3.2rem,2rem+5vw,6.5rem)] leading-[0.9] tracking-[-0.04em] text-ink/90 [text-shadow:0_1px_0_rgb(255_255_255/0.7)]">
               Alumi&shy;nio
             </p>
-            <ul className="mt-6 grid gap-1 border-t border-ink/20 pt-5">
+            <ul className="relative mt-6 grid gap-1 border-t border-ink/20 pt-5">
               {aluminio.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/servicios/${s.slug}`} className="group flex items-center justify-between gap-4 py-1.5 font-semibold">
@@ -55,12 +57,13 @@ export function Difference() {
               ))}
             </ul>
           </div>
-          <div data-reveal style={{ ['--d' as string]: 1 }} className="mat-hierro on-dark flex min-h-[22rem] flex-col p-7 text-white md:min-h-[28rem] md:p-10">
+          <div data-reveal style={{ ['--d' as string]: 1 }} className="mat-hierro on-dark relative flex min-h-[24rem] flex-col overflow-hidden p-7 text-white md:min-h-[30rem] md:p-10">
             <p className="label text-steel-light">Cerrajería</p>
-            <p aria-hidden className="display mt-auto text-[clamp(3.2rem,2rem+5vw,6.5rem)] leading-[0.9] tracking-[-0.04em]">
+            <ForgedScroll className="pointer-events-none absolute right-[2%] top-[3%] w-[46%] max-w-[19rem]" />
+            <p aria-hidden className="display relative mt-auto text-[clamp(3.2rem,2rem+5vw,6.5rem)] leading-[0.9] tracking-[-0.04em]">
               Hierro
             </p>
-            <ul className="mt-6 grid gap-1 border-t border-white/20 pt-5">
+            <ul className="relative mt-6 grid gap-1 border-t border-white/20 pt-5">
               {hierro.applications.slice(0, 3).map((a) => (
                 <li key={a}>
                   <Link href={`/servicios/${hierro.slug}`} className="group flex items-center justify-between gap-4 py-1.5 font-semibold">

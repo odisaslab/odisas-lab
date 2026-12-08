@@ -1,42 +1,34 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { services, type ServiceSlug } from '@/data/services';
-import { ServiceDrawing, hoverClass } from '@/components/drawings/ServiceDrawing';
+import { ServiceDrawing } from '@/components/drawings/ServiceDrawing';
 
 /**
  * Servicios como fichas que se apilan al hacer scroll (en tablet y escritorio).
  * Cada ficha tiene su color y su dibujo, que se anima al entrar en pantalla o al pasar el cursor.
  * En móvil se muestran una tras otra, sin apilado, para no tapar contenido.
  */
-const tone: Record<ServiceSlug, { card: string; panel: string; drawing: string; muted: string; chip: string; dark: boolean }> = {
+const tone: Record<ServiceSlug, { card: string; muted: string; chip: string; dark: boolean }> = {
   'pergolas-bioclimaticas': {
     card: 'bg-graphite text-white',
-    panel: 'bg-ink blueprint',
-    drawing: 'text-steel-light',
     muted: 'text-steel-light',
     chip: 'border-line-dark text-white',
     dark: true,
   },
   'techos-moviles': {
     card: 'bg-paper text-ink',
-    panel: 'mat-aluminio',
-    drawing: 'text-ink',
     muted: 'text-steel',
     chip: 'border-[#b9bdb9] text-ink',
     dark: false,
   },
   'cortinas-de-cristal': {
     card: 'bg-[#dfe6ea] text-ink',
-    panel: 'bg-[linear-gradient(160deg,#f4f8fa,#c9d8e1)]',
-    drawing: 'text-ink',
     muted: 'text-[#4c5459]',
     chip: 'border-[#a9b6bd] text-ink',
     dark: false,
   },
   'cerrajeria-metalica': {
     card: 'bg-minio text-white',
-    panel: 'mat-hierro',
-    drawing: 'text-white/85 [--color-minio-bright:#f47a70] [--draw-bg:#1d2125]',
     muted: 'text-white',
     chip: 'border-white/50 text-white',
     dark: true,
@@ -97,11 +89,8 @@ export function ServicesBento() {
                       </Link>
                     </div>
                   </div>
-                  <div
-                    data-play
-                    className={`${t.panel} ${hoverClass[s.slug]} sheen relative grid min-h-64 place-items-center p-6 sm:p-10`}
-                  >
-                    <ServiceDrawing slug={s.slug} className={`w-full max-w-[34rem] ${t.drawing}`} />
+                  <div data-play className="relative aspect-[3/2] overflow-hidden md:aspect-auto">
+                    <ServiceDrawing slug={s.slug} className="absolute inset-0 h-full w-full" />
                   </div>
                 </article>
               </li>

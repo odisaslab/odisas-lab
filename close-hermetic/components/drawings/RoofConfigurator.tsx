@@ -11,10 +11,10 @@ const OPTIONS = [
   { modules: 5, pct: 80 },
 ] as const;
 
-const X0 = 60;
+const X0 = 72;
 const X1 = 580;
 const L = X1 - X0;
-const RAIL_Y = 128;
+const RAIL_Y = 120;
 
 /**
  * Techo móvil en sección. Los módulos se recogen unos sobre otros junto a la fachada:
@@ -49,61 +49,98 @@ export function RoofConfigurator({ dark = true }: { dark?: boolean }) {
 
   const pct = OPTIONS.find((o) => o.modules === modules)!.pct;
   const l = L / modules;
-  const stroke = dark ? 'text-steel-light' : 'text-steel';
 
   return (
     <div ref={ref}>
-      <svg viewBox="0 0 640 360" className={`w-full ${stroke}`} fill="none" role="img" aria-label={`Techo móvil de ${modules} módulos ${open ? `abierto: ${pct} % de la superficie descubierta` : 'cerrado'}`}>
-        {/* Luz que entra por la parte descubierta */}
-        <polygon
-          points={`${X0 + l},${RAIL_Y} ${X1},${RAIL_Y} ${X1 - 40},330 ${X0 + l - 40},330`}
-          fill="var(--color-minio-bright)"
-          style={{ opacity: open ? 0.09 : 0, transition: 'opacity 1s' }}
-        />
-        <g stroke="currentColor" strokeWidth="1.5">
-          <rect x="24" y="40" width="32" height="290" />
-          {Array.from({ length: 12 }).map((_, i) => (
-            <line key={i} x1="24" y1={60 + i * 24} x2="56" y2={36 + i * 24} strokeWidth="0.75" opacity="0.5" />
-          ))}
-          <line x1="10" y1="330" x2="630" y2="330" />
-          <line x1={X0 - 4} y1={RAIL_Y} x2={X1 + 8} y2={RAIL_Y} strokeWidth="2.5" />
-          <rect x="566" y={RAIL_Y + 4} width="22" height={330 - RAIL_Y - 4} />
+      <div className="overflow-hidden border border-line-dark">
+      <svg
+        viewBox="0 0 640 380"
+        className="block h-auto w-full"
+        role="img"
+        aria-label={`Ilustración de un techo móvil de ${modules} módulos ${open ? `abierto: ${pct} % de la superficie descubierta` : 'cerrado'}`}
+      >
+        <defs>
+          <linearGradient id="rc-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#2f7fc9" />
+            <stop offset="1" stopColor="#c6e5f7" />
+          </linearGradient>
+          <linearGradient id="rc-mod" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#eef0f2" />
+            <stop offset="1" stopColor="#9aa2a8" />
+          </linearGradient>
+          <linearGradient id="rc-light" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff1c4" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#fff1c4" stopOpacity="0.08" />
+          </linearGradient>
+        </defs>
+        <rect width="640" height="380" fill="url(#rc-sky)" />
+        <circle cx="500" cy="62" r="52" fill="#fff4c9" opacity="0.4" />
+        <circle cx="500" cy="62" r="22" fill="#fffbec" />
+        <g fill="#fff" opacity="0.85">
+          <ellipse cx="200" cy="56" rx="54" ry="12" />
+          <ellipse cx="236" cy="46" rx="30" ry="12" />
         </g>
+        <g fill="#97a9b6" opacity="0.75">
+          <rect x="360" y="214" width="40" height="80" />
+          <rect x="410" y="186" width="34" height="108" />
+          <rect x="454" y="226" width="56" height="68" />
+          <rect x="604" y="200" width="36" height="94" />
+        </g>
+        <rect x="0" y="276" width="640" height="20" fill="#6a8256" />
+        {/* Fachada */}
+        <rect x="0" y="30" width={X0} height="270" fill="#dfdeda" />
+        <rect x="14" y="150" width="32" height="146" fill="#2b3035" />
+        <rect x="18" y="154" width="24" height="138" fill="#a9c9dd" />
+        {/* Suelo */}
+        <rect x="0" y="296" width="640" height="84" fill="#bdb7ad" />
+        <g stroke="#000" strokeOpacity="0.1" strokeWidth="1.5">
+          {Array.from({ length: 13 }).map((_, i) => (
+            <line key={i} x1={320 + (i - 6) * 28} y1="296" x2={320 + (i - 6) * 110} y2="380" />
+          ))}
+        </g>
+        {/* Sombra bajo la parte cubierta y luz bajo la parte abierta */}
+        <rect x={X0} y="296" width={X1 - X0} height="84" fill="#1a1d20" opacity="0.16" />
+        <path
+          d={`M${X0 + l} ${RAIL_Y + 6}H${X1}L${X1 - 54} 380H${X0 + l - 54}Z`}
+          fill="url(#rc-light)"
+          style={{ opacity: open ? 1 : 0, transition: 'opacity 1s, d 1s' }}
+        />
+        {/* Sofá */}
+        <rect x="200" y="262" width="180" height="32" rx="6" fill="#3a4047" />
+        <rect x="210" y="242" width="160" height="28" rx="7" fill="#e7e5df" />
+        <rect x="200" y="270" width="180" height="26" rx="6" fill="#d9d6ce" />
+        <rect x="234" y="248" width="32" height="24" rx="5" fill="var(--color-minio)" />
+        {/* Guía y pilar */}
+        <rect x={X0} y={RAIL_Y} width={X1 - X0 + 20} height="8" fill="#2b3035" />
+        <rect x={X1} y={RAIL_Y} width="20" height={300 - RAIL_Y} fill="#2b3035" />
+        <rect x={X1 + 4} y={RAIL_Y} width="3" height={300 - RAIL_Y} fill="#4a5157" />
         {/* Módulos telescópicos: cada uno en su propio nivel de guía */}
-        {Array.from({ length: modules }).map((_, i) => {
-          const y = RAIL_Y - 8 - (modules - 1 - i) * 9;
-          return (
-            <g
-              key={`${modules}-${i}`}
-              className="roof-module"
-              style={{ transform: `translateX(${open ? -i * l : 0}px)` }}
-            >
-              <rect
-                x={X0 + i * l + 2}
-                y={y}
-                width={l - 4}
-                height="6"
-                fill={i === 0 ? 'var(--color-minio-bright)' : 'currentColor'}
-                fillOpacity={i === 0 ? 0.9 : 0.35}
-                stroke="currentColor"
-                strokeWidth="1"
-              />
-            </g>
-          );
-        })}
-        {/* Cota de superficie descubierta */}
-        <g style={{ opacity: open ? 1 : 0, transition: 'opacity .6s .6s' }}>
-          <g stroke="var(--color-minio-bright)" strokeWidth="1">
-            <line x1={X0 + l} y1="54" x2={X1} y2="54" />
-            <line x1={X0 + l} y1="46" x2={X0 + l} y2="62" />
-            <line x1={X1} y1="46" x2={X1} y2="62" />
+        {Array.from({ length: modules }).map((_, i) => (
+          <g key={`${modules}-${i}`} className="roof-module" style={{ transform: `translateX(${open ? -i * l : 0}px)` }}>
+            <rect
+              x={X0 + i * l + 2}
+              y={RAIL_Y - 10 - (modules - 1 - i) * 5}
+              width={l + 4}
+              height="10"
+              fill={i === 0 ? 'var(--color-minio)' : 'url(#rc-mod)'}
+              stroke="#2b3035"
+            />
           </g>
-          <rect x={(X0 + l + X1) / 2 - 92} y="44" width="184" height="20" fill={dark ? 'var(--color-graphite)' : 'var(--color-paper)'} />
-          <text x={(X0 + l + X1) / 2} y="58" textAnchor="middle" fontSize="13" fill="var(--color-minio-bright)" style={{ fontFamily: 'var(--font-mono)' }}>
+        ))}
+        {/* Etiqueta de superficie descubierta */}
+        <g style={{ opacity: open ? 1 : 0, transition: 'opacity .6s .6s' }}>
+          <g stroke="#fff" strokeWidth="1.5">
+            <line x1={X0 + l} y1="74" x2={X1} y2="74" />
+            <line x1={X0 + l} y1="66" x2={X0 + l} y2="82" />
+            <line x1={X1} y1="66" x2={X1} y2="82" />
+          </g>
+          <rect x={(X0 + l + X1) / 2 - 78} y="61" width="156" height="26" fill="#1a1d20" />
+          <text x={(X0 + l + X1) / 2} y="79" textAnchor="middle" fontSize="14" fontWeight="600" fill="#fff" style={{ fontFamily: 'var(--font-mono)' }}>
             {pct} % DESCUBIERTO
           </text>
         </g>
       </svg>
+      </div>
 
       <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <fieldset>

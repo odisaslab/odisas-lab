@@ -4,7 +4,7 @@ import { contact, fullAddress, hours, serviceAreas } from '@/data/site';
 import { pageMetadata } from '@/lib/seo';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { MetalworkSvg } from '@/components/drawings/MetalworkSvg';
+import { GateScene } from '@/components/drawings/ServiceScenes';
 import { Process } from '@/components/home/Process';
 import { FinalCta } from '@/components/sections/FinalCta';
 
@@ -42,7 +42,9 @@ export default function AboutPage() {
               Somos Grupo Close Hermetic: una empresa especializada en cerrajería metálica y cerramientos de aluminio. Acondicionamos espacios abiertos para que se puedan usar todo el año y fabricamos a medida lo que tu casa o tu local necesitan.
             </p>
           </div>
-          <MetalworkSvg className="w-full text-steel-light" />
+          <div data-play className="overflow-hidden border border-line-dark">
+            <GateScene className="h-auto w-full" title="Ilustración de una cancela de forja a medida" />
+          </div>
         </div>
       </section>
 

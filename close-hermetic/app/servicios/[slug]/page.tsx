@@ -9,9 +9,9 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Accordion } from '@/components/ui/Accordion';
 import { JsonLd } from '@/components/ui/JsonLd';
-import { PergolaInteractive } from '@/components/drawings/PergolaInteractive';
+import { TerraceScene } from '@/components/drawings/TerraceScene';
 import { RoofConfigurator } from '@/components/drawings/RoofConfigurator';
-import { ServiceDrawing, hoverClass } from '@/components/drawings/ServiceDrawing';
+import { ServiceDrawing } from '@/components/drawings/ServiceDrawing';
 import { ProjectCard } from '@/components/sections/ProjectCard';
 import { EmptyWork } from '@/components/sections/EmptyWork';
 import { Process } from '@/components/home/Process';
@@ -31,12 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 function HeroVisual({ slug, name }: { slug: ServiceSlug; name: string }) {
-  if (slug === 'pergolas-bioclimaticas') return <PergolaInteractive className="w-full" />;
+  if (slug === 'pergolas-bioclimaticas') return <TerraceScene className="w-full" />;
   if (slug === 'techos-moviles') return <RoofConfigurator />;
   return (
-    <div data-play className={`${hoverClass[slug]} cursor-default`} role="img" aria-label={`Dibujo técnico: ${name}`}>
-      <ServiceDrawing slug={slug} className="w-full text-steel-light" />
-      {slug === 'cortinas-de-cristal' && <p className="label mt-3 text-steel-light">Pasa el cursor para recoger los paneles</p>}
+    <div data-play className="overflow-hidden border border-line-dark">
+      <ServiceDrawing slug={slug} className="h-auto w-full" title={`Ilustración: ${name}`} />
     </div>
   );
 }

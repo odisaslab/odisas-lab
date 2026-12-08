@@ -3,13 +3,21 @@ import { ArrowRight, CalendarClock, Phone } from 'lucide-react';
 import { contact, telLink, whatsappLink } from '@/data/site';
 import { CallbackForm } from '@/components/forms/CallbackForm';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { SceneSvg } from '@/components/drawings/TerraceScene';
 
 /** Cierre de conversión: tres caminos según cómo prefiera empezar cada cliente. */
 export function FinalCta({ title = 'Cuéntanos tu proyecto', service }: { title?: string; service?: string }) {
   const wizardHref = service ? `/presupuesto?servicio=${service}` : '/presupuesto';
   return (
     <section className="on-dark grain relative isolate bg-ink text-white" aria-labelledby="cta-titulo">
-      <div className="wrap grid gap-14 py-20 md:py-28 lg:grid-cols-[1fr_1fr] lg:gap-20">
+      {/* La misma terraza del inicio, de noche: el cierre de la historia */}
+      <div aria-hidden className="ts-scene relative h-[clamp(11rem,30vw,24rem)] overflow-hidden" data-scene="noche">
+        <div className="absolute inset-0 [&>svg]:h-full [&>svg]:w-full">
+          <SceneSvg />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
+      </div>
+      <div className="wrap relative -mt-16 grid gap-14 pb-20 md:-mt-24 md:pb-28 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
           <h2 id="cta-titulo" data-reveal className="display t-1 max-w-[14ch]">{title}</h2>
           <p data-reveal className="lead mt-6 max-w-[44ch] text-steel-light">
