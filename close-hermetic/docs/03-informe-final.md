@@ -245,3 +245,38 @@ Encuentra el aviso legal con el titular y la dirección física con taller, lo q
 4. Unificar nombre, dirección y teléfono en Google Business Profile y directorios.
 5. Cargar los primeros proyectos con fotos propias y, cuando haya permiso, testimonios.
 6. Lighthouse en producción (las cifras de este informe se han medido en local).
+
+## 10. Rediseño visual (segunda versión)
+
+La primera versión se percibía plana: bloques de color lisos y dibujos de línea fina. Sin fotos
+propias del cliente, el impacto visual se ha conseguido con ilustración y materia, nunca con fotos
+de catálogo:
+
+- **Hero con escena ilustrada a color** (`components/drawings/TerraceScene.tsx`): una terraza con
+  pérgola bioclimática en cuatro tiempos (sol, lluvia, frío y noche). Las lamas giran, el agua
+  baja por la estructura y en frío se cierran las cortinas de cristal. Avanza sola mientras está
+  en pantalla y se detiene al elegir un tiempo; con «reducir movimiento» no avanza. Lleva la
+  etiqueta «Ilustración · así funciona».
+- **Cinta roja de especialidades** en movimiento bajo el hero (decorativa, `aria-hidden`).
+- **Servicios como fichas que se apilan** al hacer scroll (tablet y escritorio), cada una con su
+  color, su material y sus aplicaciones. En móvil van una tras otra.
+- **Sección «Aluminio + Hierro»** con texturas de aluminio cepillado y hierro de forja.
+- **Bloque de trabajos** con acceso destacado a Instagram mientras no haya fotos propias.
+- Grano sutil en los fondos oscuros y titulares más grandes.
+
+Optimización por dispositivo:
+
+- Los dibujos que en escritorio se animan al pasar el cursor ahora también se animan solos al
+  entrar en pantalla, así que en móvil y tablet se ven en movimiento.
+- En monitores de 1600 px o más el contenido se ensancha y, desde 1800 px, toda la tipografía
+  escala para no quedar pequeña.
+- Móviles de 320 px: logotipo compacto, botones que pueden partir línea y rejillas que no se
+  desbordan. Revisadas 13 páginas en 7 anchos (320, 390, 768, 1024, 1440, 1920 y 2560 px) sin
+  desbordamiento horizontal.
+- La entrada del hero solo usa movimiento (sin opacidad), para no retrasar el LCP.
+
+Lighthouse en local tras el rediseño (portada): móvil 99 de rendimiento (LCP 1,1 s, CLS 0) y
+escritorio 100; accesibilidad, buenas prácticas y SEO 100 en ambos.
+
+En cuanto el cliente facilite fotos de sus trabajos (por ejemplo, las de Instagram en alta
+resolución), se cargan en `data/projects.ts` y la portada pasa a mostrar la galería real.

@@ -48,7 +48,7 @@ export function Process({ compact = false }: { compact?: boolean }) {
   }, []);
 
   return (
-    <section className="on-dark bg-ink py-20 text-white md:py-28" aria-labelledby="proceso-titulo">
+    <section className="on-dark grain relative isolate bg-ink py-20 text-white md:py-28" aria-labelledby="proceso-titulo">
       <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="proceso-titulo" className="display t-1">

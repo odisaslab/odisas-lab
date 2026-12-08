@@ -8,7 +8,7 @@ import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 export function FinalCta({ title = 'Cuéntanos tu proyecto', service }: { title?: string; service?: string }) {
   const wizardHref = service ? `/presupuesto?servicio=${service}` : '/presupuesto';
   return (
-    <section className="on-dark bg-ink text-white" aria-labelledby="cta-titulo">
+    <section className="on-dark grain relative isolate bg-ink text-white" aria-labelledby="cta-titulo">
       <div className="wrap grid gap-14 py-20 md:py-28 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
           <h2 id="cta-titulo" data-reveal className="display t-1 max-w-[14ch]">{title}</h2>

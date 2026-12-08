@@ -32,10 +32,10 @@ export function LogoMark({ className = '', title }: { className?: string; title?
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark className="h-10 w-auto shrink-0" />
+      <LogoMark className="h-9 w-auto shrink-0 xs:h-10" />
       <span className="flex flex-col leading-none">
-        <span className="text-[1.05rem] font-[800] tracking-[0.02em] [font-stretch:125%]">CLOSE HERMETIC</span>
-        <span className="label mt-1 text-[0.62rem] tracking-[0.2em] opacity-70">Grupo · Humanes de Madrid</span>
+        <span className="text-[0.92rem] font-[800] tracking-[0.02em] [font-stretch:115%] xs:text-[1.05rem] xs:[font-stretch:125%]">CLOSE HERMETIC</span>
+        <span className="label mt-1 text-[0.58rem] tracking-[0.12em] opacity-70 xs:text-[0.62rem] xs:tracking-[0.2em]">Grupo · Humanes de Madrid</span>
       </span>
     </span>
   );

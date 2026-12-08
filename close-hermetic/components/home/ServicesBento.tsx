@@ -1,33 +1,45 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { services, type ServiceSlug } from '@/data/services';
 import { ServiceDrawing, hoverClass } from '@/components/drawings/ServiceDrawing';
 
-/** Cada celda tiene su propio tratamiento: la jerarquía refleja la demanda de cada producto. */
-const layout: Record<ServiceSlug, { cell: string; tone: string; drawing: string; muted: string }> = {
+/**
+ * Servicios como fichas que se apilan al hacer scroll (en tablet y escritorio).
+ * Cada ficha tiene su color y su dibujo, que se anima al entrar en pantalla o al pasar el cursor.
+ * En móvil se muestran una tras otra, sin apilado, para no tapar contenido.
+ */
+const tone: Record<ServiceSlug, { card: string; panel: string; drawing: string; muted: string; chip: string; dark: boolean }> = {
   'pergolas-bioclimaticas': {
-    cell: 'lg:col-span-4 lg:row-span-2',
-    tone: 'on-dark bg-graphite text-white',
-    drawing: 'text-steel-light lg:mt-auto',
+    card: 'bg-graphite text-white',
+    panel: 'bg-ink blueprint',
+    drawing: 'text-steel-light',
     muted: 'text-steel-light',
+    chip: 'border-line-dark text-white',
+    dark: true,
   },
   'techos-moviles': {
-    cell: 'lg:col-span-2',
-    tone: 'bg-paper text-ink',
-    drawing: 'text-steel',
+    card: 'bg-paper text-ink',
+    panel: 'mat-aluminio',
+    drawing: 'text-ink',
     muted: 'text-steel',
+    chip: 'border-[#b9bdb9] text-ink',
+    dark: false,
   },
   'cortinas-de-cristal': {
-    cell: 'lg:col-span-2',
-    tone: 'bg-white text-ink border border-line',
-    drawing: 'text-steel',
-    muted: 'text-steel',
+    card: 'bg-[#dfe6ea] text-ink',
+    panel: 'bg-[linear-gradient(160deg,#f4f8fa,#c9d8e1)]',
+    drawing: 'text-ink',
+    muted: 'text-[#4c5459]',
+    chip: 'border-[#a9b6bd] text-ink',
+    dark: false,
   },
   'cerrajeria-metalica': {
-    cell: 'lg:col-span-6',
-    tone: 'on-dark bg-minio text-white',
-    drawing: 'text-white/80 [--color-minio-bright:#f6f6f3]',
+    card: 'bg-minio text-white',
+    panel: 'mat-hierro',
+    drawing: 'text-white/85 [--color-minio-bright:#f47a70] [--draw-bg:#1d2125]',
     muted: 'text-white',
+    chip: 'border-white/50 text-white',
+    dark: true,
   },
 };
 
@@ -35,45 +47,67 @@ export function ServicesBento() {
   return (
     <section className="bg-white py-20 md:py-28" aria-labelledby="servicios-titulo">
       <div className="wrap">
-        <h2 id="servicios-titulo" data-reveal className="display t-1 max-w-[16ch]">
-          Qué podemos hacer en tu casa o tu local
-        </h2>
-        <p data-reveal className="lead mt-5 max-w-[56ch] text-steel">
-          Cuatro especialidades que se combinan entre sí. Pasa por encima de cada dibujo para ver cómo funciona.
-        </p>
+        <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end">
+          <h2 id="servicios-titulo" data-reveal className="display t-1 max-w-[15ch]">
+            Qué podemos hacer en tu casa o tu local
+          </h2>
+          <p data-reveal className="lead max-w-[44ch] text-steel md:justify-self-end">
+            Cuatro especialidades que se combinan entre sí, con un mismo equipo y un único presupuesto.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6 lg:grid-rows-[auto_auto]">
+        <ol className="mt-12 md:mt-16">
           {services.map((s, i) => {
-            const l = layout[s.slug];
-            const wide = s.slug === 'cerrajeria-metalica';
+            const t = tone[s.slug];
             return (
-              <Link
+              <li
                 key={s.slug}
-                href={`/servicios/${s.slug}`}
-                data-reveal
-                style={{ ['--d' as string]: i }}
-                className={`group relative flex flex-col p-6 transition-transform duration-500 hover:-translate-y-1 md:p-8 ${l.cell} ${l.tone} ${hoverClass[s.slug]} ${
-                  wide ? 'lg:grid lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-10' : ''
-                }`}
+                className="mb-5 md:sticky md:mb-8"
+                style={{ top: `calc(5.5rem + ${i * 1.25}rem)` }}
               >
-                <div>
-                  <h3 className="display t-3">{s.name}</h3>
-                  <p className={`mt-2 max-w-[38ch] ${l.muted}`}>{s.promise}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-semibold">
-                    Ver {s.short.toLowerCase()}
-                    <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </div>
-                <div className={`mt-6 ${s.slug === 'pergolas-bioclimaticas' ? 'min-h-0 flex-1' : ''} ${wide ? 'lg:mt-0' : ''}`}>
-                  <ServiceDrawing
-                    slug={s.slug}
-                    className={`w-full ${l.drawing} ${s.slug === 'pergolas-bioclimaticas' ? 'h-full max-h-[30rem]' : 'max-h-56'}`}
-                  />
-                </div>
-              </Link>
+                <article
+                  className={`${t.card} ${t.dark ? 'on-dark' : ''} grid overflow-hidden shadow-[0_-12px_40px_-20px_rgb(26_29_32/0.45)] md:min-h-[min(34rem,72vh)] md:grid-cols-[1fr_1.05fr]`}
+                >
+                  <div className="flex flex-col p-6 sm:p-8 lg:p-12">
+                    <p className={`label flex items-center gap-3 ${t.muted}`}>
+                      <span className="font-mono text-base">{String(i + 1).padStart(2, '0')}</span>
+                      <span aria-hidden className="h-px w-10 bg-current opacity-50" />
+                      {s.slug === 'cerrajeria-metalica' ? 'Cerrajería' : 'Cerramientos'}
+                    </p>
+                    <h3 className="display t-2 mt-5">{s.name}</h3>
+                    <p className="lead mt-4 max-w-[30ch]">{s.promise}</p>
+                    <ul className="mt-6 flex flex-wrap gap-2" aria-label={s.applicationsTitle}>
+                      {s.applications.slice(0, 4).map((a) => (
+                        <li key={a} className={`border px-3 py-1.5 text-sm ${t.chip}`}>{a}</li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-8">
+                      <Link
+                        href={`/servicios/${s.slug}`}
+                        className={`btn ${t.dark ? (s.slug === 'cerrajeria-metalica' ? 'bg-white text-minio-dark hover:bg-paper' : 'btn-primary') : 'btn-dark'}`}
+                      >
+                        <span>Ver {s.short.toLowerCase()}</span>
+                        <ArrowRight aria-hidden className="btn-arrow size-[1.1em]" />
+                      </Link>
+                      <Link
+                        href={`/presupuesto?servicio=${s.slug}`}
+                        className="link-underline inline-flex items-center gap-1.5 font-semibold"
+                      >
+                        Pedir presupuesto <ArrowUpRight aria-hidden className="size-4" />
+                      </Link>
+                    </div>
+                  </div>
+                  <div
+                    data-play
+                    className={`${t.panel} ${hoverClass[s.slug]} sheen relative grid min-h-64 place-items-center p-6 sm:p-10`}
+                  >
+                    <ServiceDrawing slug={s.slug} className={`w-full max-w-[34rem] ${t.drawing}`} />
+                  </div>
+                </article>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );

@@ -33,6 +33,7 @@ export default function ServicesPage() {
             <li key={s.slug} data-reveal>
               <Link
                 href={`/servicios/${s.slug}`}
+                data-play
                 className={`group grid items-center gap-8 md:grid-cols-2 md:gap-16 ${hoverClass[s.slug]}`}
               >
                 <div className={`bg-paper p-6 md:p-10 ${i % 2 ? 'md:order-2' : ''}`}>

@@ -34,7 +34,7 @@ function HeroVisual({ slug, name }: { slug: ServiceSlug; name: string }) {
   if (slug === 'pergolas-bioclimaticas') return <PergolaInteractive className="w-full" />;
   if (slug === 'techos-moviles') return <RoofConfigurator />;
   return (
-    <div className={`${hoverClass[slug]} cursor-default`} role="img" aria-label={`Dibujo técnico: ${name}`}>
+    <div data-play className={`${hoverClass[slug]} cursor-default`} role="img" aria-label={`Dibujo técnico: ${name}`}>
       <ServiceDrawing slug={slug} className="w-full text-steel-light" />
       {slug === 'cortinas-de-cristal' && <p className="label mt-3 text-steel-light">Pasa el cursor para recoger los paneles</p>}
     </div>

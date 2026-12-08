@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
-import { Facts } from '@/components/home/Facts';
+import { Marquee } from '@/components/home/Marquee';
 import { ServicesBento } from '@/components/home/ServicesBento';
 import { RoofSection } from '@/components/home/RoofSection';
 import { Difference } from '@/components/home/Difference';
@@ -23,7 +23,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Facts />
+      <Marquee />
       <ServicesBento />
       <RoofSection />
       <Difference />

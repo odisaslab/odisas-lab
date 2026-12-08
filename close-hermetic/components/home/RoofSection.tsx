@@ -2,7 +2,7 @@ import { RoofConfigurator } from '@/components/drawings/RoofConfigurator';
 
 export function RoofSection() {
   return (
-    <section className="on-dark bg-graphite py-20 text-white md:py-28" aria-labelledby="techo-titulo">
+    <section className="on-dark grain relative isolate bg-graphite py-20 text-white md:py-28" aria-labelledby="techo-titulo">
       <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:items-center lg:gap-16">
         <div>
           <p className="label text-minio-bright">Techos móviles</p>
