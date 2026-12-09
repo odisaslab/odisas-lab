@@ -280,3 +280,28 @@ escritorio 100; accesibilidad, buenas prácticas y SEO 100 en ambos.
 
 En cuanto el cliente facilite fotos de sus trabajos (por ejemplo, las de Instagram en alta
 resolución), se cargan en `data/projects.ts` y la portada pasa a mostrar la galería real.
+
+## 11. Tercera versión: ilustraciones en toda la web y proyectos reales
+
+Se llevó el estilo ilustrado del hero al resto de secciones:
+
+- **Servicios:** cada servicio tiene su propia escena animada a color (pérgola con lamas que
+  giran, techo móvil que se abre bajo la lluvia, cortina de cristal que se pliega y puerta de
+  forja que se abre). Las tarjetas de la portada se apilan al hacer scroll.
+- **Configurador de techo móvil** redibujado a color, con la misma lógica de apertura.
+- **«Cómo trabajamos»:** una sola ilustración que se construye paso a paso mientras se
+  avanza por la lista (WhatsApp, opciones, medición, presupuesto, taller, instalación).
+- **Aluminio y hierro:** perfil de aluminio extruido y voluta de forja dibujados.
+- **CTA final** con la escena nocturna de la terraza.
+- Franja roja en movimiento bajo el hero.
+
+Proyectos: se incorporaron 3 trabajos reales sacados del Instagram de la empresa
+(`data/projects.ts`, fotos en `public/proyectos/`, notas en `docs/proyectos-instagram.md`).
+La portada los muestra junto a un acceso a Instagram, y `/proyectos` y sus fichas funcionan.
+
+**Revisar con el cliente antes de la web definitiva:** los municipios y años (Getafe 2026,
+Fuenlabrada 2024, Madrid 2024) son provisionales para la maqueta. La publicación del proyecto de
+Getafe lleva el hashtag #Alcorcon, así que hay que confirmar la ubicación.
+
+Lighthouse en local tras esta versión (portada): móvil 98/100/100/100 (LCP 1,2 s, CLS 0) y
+escritorio 100 en las cuatro categorías.
