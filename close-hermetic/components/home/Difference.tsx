@@ -1,7 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { services } from '@/data/services';
-import { AluminiumProfile, ForgedScroll } from '@/components/drawings/MaterialArt';
 
 const points = [
   {
@@ -40,9 +40,9 @@ export function Difference() {
 
         {/* Dos materiales, dos oficios */}
         <div className="relative mt-12 grid gap-4 md:mt-16 md:grid-cols-2">
-          <div data-reveal data-play className="mat-aluminio sheen relative flex min-h-[24rem] flex-col overflow-hidden p-7 text-ink md:min-h-[30rem] md:p-10">
-            <p className="label text-[#3d4347]">Cerramientos</p>
-            <AluminiumProfile className="al-float pointer-events-none absolute right-[3%] top-[5%] w-[46%] max-w-[19rem] drop-shadow-[0_20px_25px_rgb(26_29_32/0.25)]" />
+          <div data-reveal data-play className="mat-aluminio sheen relative isolate flex min-h-[24rem] flex-col overflow-hidden p-7 text-ink md:min-h-[30rem] md:p-10">
+            <Image src="/texturas/aluminio.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="-z-10 object-cover" />
+            <p className="label relative text-[#3d4347]">Cerramientos</p>
             <p aria-hidden className="display relative mt-auto text-[clamp(3.2rem,2rem+5vw,6.5rem)] leading-[0.9] tracking-[-0.04em] text-ink/90 [text-shadow:0_1px_0_rgb(255_255_255/0.7)]">
               Alumi&shy;nio
             </p>
@@ -57,9 +57,9 @@ export function Difference() {
               ))}
             </ul>
           </div>
-          <div data-reveal style={{ ['--d' as string]: 1 }} className="mat-hierro on-dark relative flex min-h-[24rem] flex-col overflow-hidden p-7 text-white md:min-h-[30rem] md:p-10">
-            <p className="label text-steel-light">Cerrajería</p>
-            <ForgedScroll className="pointer-events-none absolute right-[2%] top-[3%] w-[46%] max-w-[19rem]" />
+          <div data-reveal style={{ ['--d' as string]: 1 }} className="mat-hierro on-dark relative isolate flex min-h-[24rem] flex-col overflow-hidden p-7 text-white md:min-h-[30rem] md:p-10">
+            <Image src="/texturas/hierro.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="-z-10 object-cover" />
+            <p className="label relative text-steel-light">Cerrajería</p>
             <p aria-hidden className="display relative mt-auto text-[clamp(3.2rem,2rem+5vw,6.5rem)] leading-[0.9] tracking-[-0.04em]">
               Hierro
             </p>
