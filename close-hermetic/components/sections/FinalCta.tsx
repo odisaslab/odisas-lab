@@ -3,7 +3,8 @@ import { ArrowRight, CalendarClock, Phone } from 'lucide-react';
 import { contact, telLink, whatsappLink } from '@/data/site';
 import { CallbackForm } from '@/components/forms/CallbackForm';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
-import { SceneSvg } from '@/components/drawings/TerraceScene';
+import Image from 'next/image';
+import { heroEscenas } from '@/data/escenas';
 
 /** Cierre de conversión: tres caminos según cómo prefiera empezar cada cliente. */
 export function FinalCta({ title = 'Cuéntanos tu proyecto', service }: { title?: string; service?: string }) {
@@ -11,10 +12,8 @@ export function FinalCta({ title = 'Cuéntanos tu proyecto', service }: { title?
   return (
     <section className="on-dark grain relative isolate bg-ink text-white" aria-labelledby="cta-titulo">
       {/* La misma terraza del inicio, de noche: el cierre de la historia */}
-      <div aria-hidden className="ts-scene relative h-[clamp(11rem,30vw,24rem)] overflow-hidden" data-scene="noche">
-        <div className="absolute inset-0 [&>svg]:h-full [&>svg]:w-full">
-          <SceneSvg />
-        </div>
+      <div aria-hidden className="relative h-[clamp(11rem,30vw,24rem)] overflow-hidden">
+        <Image src={heroEscenas.noche.poster} alt="" fill sizes="100vw" className="object-cover object-[50%_60%]" />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
       </div>
       <div className="wrap relative -mt-16 grid gap-14 pb-20 md:-mt-24 md:pb-28 lg:grid-cols-[1fr_1fr] lg:gap-20">

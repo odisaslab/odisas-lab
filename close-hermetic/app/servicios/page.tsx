@@ -37,7 +37,7 @@ export default function ServicesPage() {
                 className="group grid items-center gap-8 md:grid-cols-2 md:gap-16"
               >
                 <div className={`overflow-hidden transition-transform duration-500 group-hover:-translate-y-1 ${i % 2 ? 'md:order-2' : ''}`}>
-                  <ServiceDrawing slug={s.slug} className="h-auto w-full" />
+                  <ServiceDrawing slug={s.slug} className="aspect-[3/2] w-full" />
                 </div>
                 <div>
                   <h2 className="display t-2">{s.name}</h2>

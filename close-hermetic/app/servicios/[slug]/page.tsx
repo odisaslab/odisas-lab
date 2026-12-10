@@ -30,12 +30,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata({ title: s.seoTitle, description: s.metaDescription, path: `/servicios/${s.slug}` });
 }
 
-function HeroVisual({ slug, name }: { slug: ServiceSlug; name: string }) {
+function HeroVisual({ slug }: { slug: ServiceSlug; name: string }) {
   if (slug === 'pergolas-bioclimaticas') return <TerraceScene className="w-full" />;
   if (slug === 'techos-moviles') return <RoofConfigurator />;
   return (
     <div data-play className="overflow-hidden border border-line-dark">
-      <ServiceDrawing slug={slug} className="h-auto w-full" title={`Ilustración: ${name}`} />
+      <ServiceDrawing slug={slug} className="aspect-[3/2] w-full" />
     </div>
   );
 }

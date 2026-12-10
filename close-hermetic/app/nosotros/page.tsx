@@ -4,7 +4,7 @@ import { contact, fullAddress, hours, serviceAreas } from '@/data/site';
 import { pageMetadata } from '@/lib/seo';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { GateScene } from '@/components/drawings/ServiceScenes';
+import { ServiceDrawing } from '@/components/drawings/ServiceDrawing';
 import { Process } from '@/components/home/Process';
 import { FinalCta } from '@/components/sections/FinalCta';
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div data-play className="overflow-hidden border border-line-dark">
-            <GateScene className="h-auto w-full" title="Ilustración de una cancela de forja a medida" />
+            <ServiceDrawing slug="cerrajeria-metalica" className="aspect-[3/2] w-full" />
           </div>
         </div>
       </section>
