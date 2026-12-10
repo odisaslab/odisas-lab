@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { BarChart3, Cpu, FileText, Workflow, Zap } from "lucide-react";
+import { FileText, Link2, ShieldCheck, Workflow, Zap } from "lucide-react";
 import { CtaButton } from "@/components/home/CtaButton";
 import { Split } from "@/components/motion/Split";
 import { ai } from "@/data/home";
 import { gsap, MOTION_OK } from "@/lib/gsap";
 import { whenNear } from "@/lib/lazy";
 
-const blockIcons = [BarChart3, Workflow, FileText, Zap];
+const blockIcons = [Link2, Zap, FileText, ShieldCheck];
 
 export function AiSection() {
   const root = useRef<HTMLElement>(null);
@@ -97,11 +97,11 @@ export function AiSection() {
               <span aria-hidden="true" className="core-ring absolute inset-0 rounded-full border border-dashed border-primary/60" />
               <span aria-hidden="true" className="core-ring-rev absolute inset-4 rounded-full border border-hair" />
               <span className="core-pulse flex size-20 items-center justify-center rounded-2xl bg-primary text-ink md:size-24">
-                <Cpu aria-hidden="true" className="size-9" strokeWidth={1.5} />
+                <Workflow aria-hidden="true" className="size-9" strokeWidth={1.5} />
               </span>
             </div>
             <p className="mono text-[0.7rem] tracking-[0.18em] text-cream uppercase">
-              Odisas · estrategia + IA
+              Tu proceso, con IA dentro
             </p>
           </div>
 
@@ -150,8 +150,8 @@ export function AiSection() {
         </ul>
 
         <div className="mt-12" data-reveal>
-          <CtaButton need="IA / automatización" source="ia">
-            Quiero aplicar IA a mi negocio
+          <CtaButton need="Integrar IA en mi empresa" source="ia">
+            Quiero integrar IA en mi empresa
           </CtaButton>
         </div>
       </div>

@@ -8,6 +8,7 @@ import {
   Search,
   Sparkles,
   Target,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -21,6 +22,7 @@ const icons: Record<string, LucideIcon> = {
   Sparkles,
   Blocks,
   Compass,
+  Workflow,
 };
 
 interface ServiceIconProps {

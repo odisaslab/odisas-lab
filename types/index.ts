@@ -1,4 +1,5 @@
 export type ServiceSlug =
+  | "ia-y-automatizacion"
   | "seo"
   | "google-ads"
   | "meta-ads"

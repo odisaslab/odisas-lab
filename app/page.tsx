@@ -1,16 +1,18 @@
 import { About } from "@/components/home/About";
+import { AiSection } from "@/components/home/AiSection";
 import { AuditSection } from "@/components/home/AuditSection";
 import { Faq } from "@/components/home/Faq";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
-import { Journey } from "@/components/home/Journey";
 import { LeadForm } from "@/components/home/LeadForm";
+import { Marketing } from "@/components/home/Marketing";
 import { Marquee } from "@/components/home/Marquee";
 import { Method } from "@/components/home/Method";
 import { MidCta } from "@/components/home/MidCta";
 import { Problem } from "@/components/home/Problem";
-import { Results } from "@/components/home/Results";
 import { Services } from "@/components/home/Services";
+import { Simulacion } from "@/components/home/Simulacion";
+import { UseCases } from "@/components/home/UseCases";
 import { PointerEffects } from "@/components/motion/PointerEffects";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -19,14 +21,24 @@ import { faqSchema, pageMeta } from "@/lib/seo";
 
 export const metadata = {
   ...pageMeta({
-    title: "Odisas Lab · Marketing, SEO y diseño web que trae clientes",
+    title: "Odisas Lab · IA y automatización para que tu empresa rinda más",
     description:
-      "Marketing, tecnología e IA para que tu negocio se vea, crezca y convierta. SEO, Google Ads, Meta Ads y diseño web orientados a conseguir clientes.",
+      "Integramos inteligencia artificial y automatizamos el trabajo repetitivo de tu empresa: menos horas en tareas sin criterio, menos errores y la misma calidad en menos tiempo. También aplicaciones a medida, web y marketing.",
     path: "/",
   }),
-  title: { absolute: "Odisas Lab · Marketing, SEO y diseño web que trae clientes" },
+  title: { absolute: "Odisas Lab · IA y automatización para que tu empresa rinda más" },
 };
 
+/**
+ * Orden de la home (diciembre 2026).
+ *
+ * El recorrido va del problema a la prueba y de la prueba a la solución:
+ *   problema → la IA dentro del proceso → demostración interactiva →
+ *   los cuatro pilares → casos de uso → cómo trabajamos → marketing → contacto
+ *
+ * El marketing va al final a propósito: primero que la empresa rinda por dentro.
+ * Los tonos alternan oscuro / claro para que ninguna sección se confunda con la anterior.
+ */
 export default function HomePage() {
   return (
     <>
@@ -35,11 +47,13 @@ export default function HomePage() {
       <Hero />
       <Marquee />
       <Problem />
+      <AiSection />
+      <Simulacion />
       <Services />
-      <Journey />
-      <AuditSection />
-      <Results />
+      <UseCases />
       <Method />
+      <Marketing />
+      <AuditSection />
       <About />
       <MidCta />
       <LeadForm />

@@ -1,34 +1,38 @@
 import type { FaqItem } from "@/types";
 
+/**
+ * FAQ de la home. También alimenta el schema FAQPage.
+ * Ninguna respuesta promete porcentajes de ahorro ni plazos que no dependan de nosotros.
+ */
 export const faqs: FaqItem[] = [
+  {
+    question: "¿Cuánto tiempo se ahorra realmente al automatizar un proceso?",
+    answer:
+      "Depende del proceso, y no te vamos a dar un porcentaje antes de verlo. Lo que hacemos es medir cuánto cuesta hoy esa tarea en tu empresa y qué pasos concretos se pueden quitar; con eso delante el cálculo se puede hacer sin suponer nada. Cualquier cifra que te demos sin haber mirado tu caso sería inventada.",
+  },
   {
     question: "¿Con qué empresas trabajáis?",
     answer:
-      "Con pymes, negocios locales y profesionales que quieren tener una presencia digital seria. No hay un tamaño mínimo: lo que importa es que haya un negocio real detrás y ganas de mejorar.",
+      "Con pymes, despachos, talleres, instaladores, comercios y profesionales que tienen un volumen de trabajo real detrás. No hace falta un tamaño mínimo ni un departamento técnico: lo que hace falta es que haya tareas que se repitan.",
   },
   {
-    question: "¿Cuánto cuesta un proyecto?",
+    question: "¿Hay que cambiar de programas o de forma de trabajar?",
     answer:
-      "Depende del alcance. Una landing page, una web corporativa completa o una estrategia con SEO y publicidad no son comparables. Analizamos tu caso y te enviamos un presupuesto cerrado antes de empezar, sin sorpresas. Si no encaja con tu presupuesto, te lo decimos y buscamos otra forma de empezar.",
+      "Casi nunca. Lo normal es integrarnos con lo que ya usáis: correo, hojas de cálculo, facturación, CRM o WhatsApp. Solo recomendamos cambiar una herramienta cuando impide automatizar y mantenerla cuesta más que sustituirla.",
   },
   {
-    question: "Ya tengo web, ¿podéis mejorarla?",
+    question: "¿Y si la IA se equivoca?",
     answer:
-      "Primero la analizamos. Si la base es sólida, mejoramos diseño, velocidad y conversión. Si arrastra problemas de fondo, sale más rentable rehacerla y migrar el contenido sin perder el posicionamiento que ya tienes.",
+      "Se diseña asumiendo que puede equivocarse. Los pasos con consecuencias —enviar algo a un cliente, emitir una factura, borrar datos— se quedan esperando aprobación humana, y todo queda registrado para poder revisarlo. Lo que el sistema no sabe resolver lo deriva a una persona en lugar de inventar una respuesta.",
   },
   {
-    question: "¿Es mejor invertir en SEO o en publicidad?",
+    question: "¿Cuánto cuesta y por dónde se empieza?",
     answer:
-      "Funcionan mejor juntos. La publicidad trae visitas desde el primer día y el SEO construye visibilidad que no desaparece cuando dejas de pagar. La proporción depende de tu sector, tu margen y la prisa que tengas.",
+      "Se empieza por un proceso, el que más tiempo os quite, con un presupuesto cerrado antes de empezar. Automatizar una tarea concreta y una aplicación de gestión completa no son comparables, así que analizamos tu caso y te decimos el coste y qué incluye. Si no encaja con tu presupuesto, te lo decimos y buscamos otra forma de empezar.",
   },
   {
-    question: "¿Cómo utilizáis la IA?",
+    question: "¿Seguís haciendo webs y marketing?",
     answer:
-      "Para analizar datos, detectar patrones, acelerar producción de contenido y automatizar tareas repetitivas. La estrategia y las decisiones siguen siendo nuestras: la IA nos hace más rápidos, no nos sustituye.",
-  },
-  {
-    question: "¿Cuánto tardan en verse resultados?",
-    answer:
-      "En publicidad se ven datos en días y tendencias claras en semanas. En SEO se habla de meses, no de días. Sin analizar tu proyecto no te vamos a dar una cifra: preferimos ser honestos a prometer plazos que no dependen de nosotros.",
+      "Sí, y seguimos haciéndolo bien: SEO, Google Ads, Meta Ads, redes y desarrollo web. Lo que ha cambiado es el orden con el que lo planteamos: primero que la empresa rinda por dentro y después traer más trabajo a la puerta.",
   },
 ];

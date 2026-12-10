@@ -2,8 +2,51 @@
 
 Documento de control. Se actualiza al cerrar cada tarea.
 
-**Estado global:** Fase 1 y 2 completadas · Fase 3 casi cerrada (solo queda el blog y verificar el build)
-**Última actualización:** 04/10/2026 · rediseño v2 de la home (ver README)
+**Estado global:** Web en producción · rediseño integral de diciembre aplicado
+**Última actualización:** 10/12/2026 · rediseño integral: la IA pasa a ser el pilar 01
+
+---
+
+## DICIEMBRE 2026 · Rediseño integral — COMPLETADO
+
+Cambio de posicionamiento: de agencia de marketing a empresa de IA, automatización
+y desarrollo tecnológico. Mensaje de marca: *"Hacemos que tu empresa trabaje de
+forma más inteligente"*.
+
+### Jerarquía nueva (invierte la de noviembre)
+- [x] Pilar 01 · Inteligencia artificial e integración en empresas (protagonista)
+- [x] Pilar 02 · Desarrollo de aplicaciones a medida
+- [x] Pilar 03 · Diseño y desarrollo web
+- [x] Pilar 04 · Marketing digital y publicidad (peso reducido, al final del recorrido)
+
+### Contenido y secciones
+- [x] Hero nuevo con el mensaje de marca — **el logo 3D (`HeroGL`) no se ha tocado**
+- [x] Panel del hero: el mismo trabajo antes y después, sin cifras
+- [x] "El problema" reescrito: dónde se va el tiempo, no qué falta en marketing
+- [x] Sección de IA reescrita: *dentro* del proceso, no al lado
+- [x] **Demostración interactiva** proceso manual vs. automatizado (`#demostracion`)
+- [x] Soluciones: los cuatro pilares, en orden
+- [x] Casos de uso por sector, etiquetados como ejemplos de aplicación
+- [x] Metodología reescrita: medir antes de automatizar
+- [x] Marketing digital compacto, con la única métrica real y su fuente
+- [x] Secciones de marketing retiradas de la home (`Journey`, `Results`, `Diagnostic`)
+
+### Página nueva
+- [x] `/servicios/ia-y-automatizacion` — el pilar 01 tenía secciones pero no página propia
+- [x] Orden de `data/services.ts` invertido: IA y software primero, marketing al final
+
+### Honestidad de los datos (regla que no se negocia)
+- [x] Cero clientes, premios, testimonios o resultados inventados
+- [x] Cero porcentajes de ahorro inventados: en la demostración los números los pone el visitante
+- [x] La parte automatizable se calcula con una regla visible en pantalla y ajustable a mano
+- [x] Los casos de uso llevan un distintivo: "no son casos de cliente ni resultados medidos"
+
+### Verificado
+- [x] `tsc --noEmit` sin errores y `next build` correcto (30 páginas)
+- [x] Contraste WCAG 2.1 AA: todas las combinaciones en uso pasan
+- [x] Sin desbordamiento horizontal en 1440, 834 y 390 px
+- [x] Sin errores de consola, sin anclas rotas, un solo h1 por página y sin saltos de encabezado
+- [x] API de contacto y API de auditoría responden correctamente (sin fingir envíos)
 
 ---
 

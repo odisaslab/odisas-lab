@@ -54,7 +54,7 @@ export function organizationSchema() {
     areaServed: { "@type": "Country", name: "España" },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Servicios de marketing digital",
+      name: "Servicios de Odisas Lab",
       itemListElement: services.map((service) => ({
         "@type": "Offer",
         itemOffered: {

@@ -12,9 +12,9 @@ import { site } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Servicios de marketing digital",
+  title: "Servicios: IA, automatización, software, web y marketing",
   description:
-    "SEO, Google Ads, Meta Ads, diseño web, renovación web, redes sociales y análisis web con IA. Un servicio concreto o una estrategia completa.",
+    "IA y automatización de procesos, aplicaciones a medida, diseño y desarrollo web, consultoría, SEO y publicidad. Un servicio concreto o un proyecto completo.",
   path: "/servicios",
 });
 
@@ -32,12 +32,13 @@ export default function ServiciosPage() {
           </div>
 
           <h1 className="max-w-3xl text-display font-semibold">
-            Servicios de marketing digital
+            Servicios de tecnología y marketing
           </h1>
           <p className="mt-6 max-w-2xl text-lead text-gray">
-            Puedes contratar un servicio concreto o una estrategia completa. La diferencia
-            la decide tu situación, no nuestro catálogo: primero analizamos y después te
-            decimos qué necesitas de verdad y en qué orden.
+            Empezamos por donde antes se nota: quitar trabajo repetitivo con IA y
+            automatización. Después construimos lo que falte —una aplicación, una web o la
+            captación de clientes—. Puedes contratar un servicio concreto o un proyecto
+            completo: la diferencia la decide tu situación, no nuestro catálogo.
           </p>
         </Container>
       </section>
@@ -62,7 +63,7 @@ export default function ServiciosPage() {
           <SectionTitle
             label="Cómo trabajamos"
             title="El mismo método en todos los servicios"
-            intro="Da igual si el proyecto es una campaña, una web o una estrategia completa: el orden no cambia."
+            intro="Da igual si el proyecto es una automatización, una aplicación, una web o una campaña: el orden no cambia."
           />
           <ol className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] bg-line md:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((step) => (

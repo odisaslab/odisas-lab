@@ -1,53 +1,42 @@
 import type { ProcessStep } from "@/types";
 
+/**
+ * Metodología de Odisas Lab.
+ *
+ * El orden importa: primero se mide lo que cuesta un proceso hoy, y solo
+ * después se automatiza. Sin esa medida no hay forma honesta de decir
+ * cuánto se ahorra, así que no se dice.
+ */
 export const processSteps: ProcessStep[] = [
   {
     step: "01",
     title: "Analizamos",
     description:
-      "Negocio, mercado, competencia y presencia digital actual. Antes de proponer nada, entendemos dónde estás.",
+      "Qué procesos tenéis, cómo se hacen hoy y cuánto tiempo cuesta cada uno. Medimos antes de proponer nada.",
   },
   {
     step: "02",
-    title: "Detectamos",
+    title: "Priorizamos",
     description:
-      "Qué está frenando el crecimiento y qué oportunidades no se están aprovechando.",
+      "De todo lo que se puede automatizar, elegimos por dónde empezar: lo que más tiempo libera con menos riesgo.",
   },
   {
     step: "03",
     title: "Diseñamos",
     description:
-      "Una estrategia concreta: qué canales, con qué mensaje, con qué prioridad y con qué objetivo.",
+      "Cómo funcionará el proceso nuevo: qué se hace solo, qué pasa por una persona y qué ocurre si algo falla.",
   },
   {
     step: "04",
-    title: "Ejecutamos",
+    title: "Construimos",
     description:
-      "Web, campañas, contenidos y SEO. Trabajo hecho, no presentaciones bonitas.",
+      "Lo montamos, lo conectamos con tus herramientas y lo probamos con casos reales antes de dejarlo trabajando.",
   },
   {
     step: "05",
-    title: "Optimizamos",
+    title: "Medimos y ampliamos",
     description:
-      "Medimos resultados, aprendemos de los datos y mejoramos lo que ya funciona.",
-  },
-];
-
-export const pillars = [
-  {
-    step: "01",
-    title: "Estrategia",
-    description: "Antes de hacer, analizamos. Sin diagnóstico no hay plan.",
-  },
-  {
-    step: "02",
-    title: "Ejecución",
-    description: "Convertimos la estrategia en acciones concretas y medibles.",
-  },
-  {
-    step: "03",
-    title: "Optimización",
-    description: "Medimos, aprendemos y mejoramos de forma continua.",
+      "Comparamos el tiempo real con el de antes. Si el primer proceso funciona, pasamos al siguiente.",
   },
 ];
 
@@ -60,85 +49,85 @@ export const processDetail = [
     step: "01",
     title: "Analizamos",
     summary:
-      "Antes de proponer nada, entendemos dónde estás. Sin diagnóstico, cualquier plan es una suposición.",
+      "Antes de automatizar nada, hay que saber qué cuesta lo que ya hacéis. Sin esa medida, cualquier promesa de ahorro es una suposición.",
     weDo: [
-      "Revisamos tu negocio: qué vendes, a quién y con qué margen",
-      "Auditamos tu web: velocidad, estructura, contenido y errores técnicos",
-      "Miramos tus datos reales de analítica y Search Console",
-      "Analizamos a quién tienes por delante en Google y en redes",
+      "Recorremos vuestros procesos tal y como se hacen hoy, paso a paso",
+      "Medimos cuántas veces se repite cada tarea y cuánto tiempo lleva",
+      "Vemos qué herramientas usáis y cuáles no se hablan entre ellas",
+      "Detectamos dónde aparecen los errores y cuánto cuesta corregirlos",
     ],
-    youGet: "Un diagnóstico claro de tu situación digital, sin tecnicismos innecesarios.",
-    fromYou: "Accesos de lectura a tu web y a tus cuentas de analítica y publicidad.",
+    youGet: "Un mapa de vuestros procesos con el tiempo que consume cada uno, sin tecnicismos.",
+    fromYou: "Una conversación con quien hace el trabajo de verdad, no solo con quien decide.",
   },
   {
     step: "02",
-    title: "Detectamos",
+    title: "Priorizamos",
     summary:
-      "De todo lo que se puede mejorar, identificamos qué está frenando el crecimiento de verdad.",
+      "No todo lo automatizable compensa. Elegimos el proceso por el que empezar y descartamos lo que no sale a cuenta.",
     weDo: [
-      "Señalamos los puntos de fuga: dónde llegan visitas y no pasa nada",
-      "Separamos lo urgente de lo importante y de lo que puede esperar",
-      "Detectamos oportunidades que no estás aprovechando",
-      "Descartamos acciones que en tu caso no compensan",
+      "Ordenamos los procesos por tiempo liberado y por dificultad",
+      "Señalamos lo que se puede automatizar del todo y lo que solo en parte",
+      "Decimos claramente qué no conviene tocar y por qué",
+      "Proponemos un primer proyecto pequeño y medible",
     ],
-    youGet: "Una lista de problemas y oportunidades ordenada por impacto y esfuerzo.",
-    fromYou: "Una conversación honesta sobre presupuesto, plazos y prioridades.",
+    youGet: "Una propuesta con un punto de partida concreto, su coste y qué esperamos que cambie.",
+    fromYou: "Sinceridad con el presupuesto y con lo que la empresa está dispuesta a cambiar.",
   },
   {
     step: "03",
     title: "Diseñamos",
     summary:
-      "La estrategia concreta: qué canales, con qué mensaje, en qué orden y con qué objetivo.",
+      "Cómo va a funcionar el proceso nuevo, con sus límites escritos: qué hace la máquina y qué sigue siendo decisión de una persona.",
     weDo: [
-      "Definimos objetivos medibles, no intenciones",
-      "Elegimos los canales que encajan con tu negocio y tu presupuesto",
-      "Trabajamos el mensaje: qué te diferencia y cómo se cuenta",
-      "Planificamos el calendario y el reparto de la inversión",
+      "Definimos el recorrido completo: qué entra, qué se hace y qué sale",
+      "Marcamos los pasos que requieren aprobación humana antes de salir",
+      "Decidimos qué pasa cuando algo no encaja, para que avise en lugar de inventar",
+      "Acordamos dónde se guardan los datos y quién accede a ellos",
     ],
-    youGet: "Un plan por escrito con acciones, plazos y responsables de cada parte.",
-    fromYou: "Validación del plan antes de mover un dedo. Nada empieza sin tu visto bueno.",
+    youGet: "El proceso nuevo por escrito y validado antes de escribir una línea de código.",
+    fromYou: "Validación de las reglas. Nada se automatiza sin tu visto bueno.",
   },
   {
     step: "04",
-    title: "Ejecutamos",
+    title: "Construimos",
     summary:
-      "Web, campañas, contenidos y SEO. Trabajo hecho, no presentaciones bonitas.",
+      "El trabajo hecho y conectado con lo que ya usáis. Probado con vuestros casos reales, no con ejemplos de laboratorio.",
     weDo: [
-      "Construimos y publicamos lo acordado",
-      "Configuramos la medición antes de lanzar, no después",
-      "Te mantenemos al día de qué se está haciendo y en qué punto está",
-      "Ajustamos sobre la marcha cuando los datos dicen otra cosa",
+      "Montamos la automatización, la aplicación o la integración acordada",
+      "La conectamos con vuestro correo, facturación, CRM o hojas de cálculo",
+      "La probamos con casos reales y corregimos lo que falle",
+      "Enseñamos a usarla a quien va a convivir con ella",
     ],
-    youGet: "El trabajo entregado y funcionando, con la medición bien montada.",
-    fromYou: "Materiales que solo tú tienes: fotos reales, datos del negocio, respuestas rápidas.",
+    youGet: "El proceso funcionando, documentado y con un responsable claro de cada parte.",
+    fromYou: "Accesos a las herramientas implicadas y una persona de referencia para las dudas.",
   },
   {
     step: "05",
-    title: "Optimizamos",
+    title: "Medimos y ampliamos",
     summary:
-      "Medimos resultados, aprendemos de los datos y mejoramos lo que ya funciona.",
+      "Comparamos el tiempo real con el que medimos al principio. Con eso delante se decide si se amplía.",
     weDo: [
-      "Revisamos qué está rindiendo y qué no",
-      "Reasignamos presupuesto y esfuerzo a lo que trae clientes",
-      "Probamos cambios de uno en uno para saber qué los provoca",
-      "Te explicamos qué se cambió, por qué y qué esperamos que pase",
+      "Medimos otra vez el mismo proceso, ahora automatizado",
+      "Revisamos los casos que han necesitado intervención y por qué",
+      "Ajustamos las reglas con lo aprendido en las primeras semanas",
+      "Proponemos el siguiente proceso solo si el primero ha funcionado",
     ],
-    youGet: "Un informe periódico legible y una reunión para comentarlo.",
-    fromYou: "Feedback de lo que ves desde dentro: qué clientes entran y de dónde vienen.",
+    youGet: "La comparación antes y después, y una decisión informada sobre qué hacer a continuación.",
+    fromYou: "Feedback de quien lo usa a diario: qué va bien y qué sigue molestando.",
   },
 ];
 
 /** Lo que hace falta por tu parte para que un proyecto salga bien. */
 export const collaboration = [
   {
-    title: "Acceso a la información",
+    title: "Acceso a cómo trabajáis de verdad",
     description:
-      "Cuanto antes tengamos accesos y datos del negocio, antes empieza el trabajo de verdad.",
+      "Necesitamos ver el proceso real, no el que está en el manual. Es la única forma de automatizarlo bien.",
   },
   {
     title: "Una persona que decida",
     description:
-      "Alguien que pueda validar y responder. Los proyectos que se atascan casi siempre se atascan aquí.",
+      "Alguien que pueda validar las reglas y responder dudas. Los proyectos que se atascan casi siempre se atascan aquí.",
   },
   {
     title: "Sinceridad con el presupuesto",
@@ -146,8 +135,8 @@ export const collaboration = [
       "Saber cuánto hay disponible nos permite proponer lo que encaja, no lo que suena bien.",
   },
   {
-    title: "Paciencia con lo que la requiere",
+    title: "Margen para las primeras semanas",
     description:
-      "La publicidad se ve rápido. El SEO y la marca, no. Conviene tenerlo claro desde el día uno.",
+      "Un proceso nuevo se ajusta con casos reales. Las primeras semanas conviene revisarlo, no darlo por hecho.",
   },
 ];
