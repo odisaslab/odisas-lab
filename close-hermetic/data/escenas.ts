@@ -21,5 +21,5 @@ export const servicioEscenas: Record<ServiceSlug, Escena> = {
   'pergolas-bioclimaticas': { poster: '/escenas/pergola.jpg', video: '/escenas/pergola.mp4', alt: 'Pérgola bioclimática de aluminio con las lamas girando' },
   'techos-moviles': { poster: '/escenas/techo.jpg', video: '/escenas/techo.mp4', alt: 'Techo móvil de cristal deslizándose sobre un patio' },
   'cortinas-de-cristal': { poster: '/escenas/cortina.jpg', alt: 'Cortinas de cristal cerrando una terraza' },
-  'cerrajeria-metalica': { poster: '/escenas/puerta.jpg', alt: 'Puerta de forja de doble hoja abriéndose' },
+  'cerrajeria-metalica': { poster: '/escenas/puerta.jpg', video: '/escenas/puerta.mp4', alt: 'Puerta de forja de doble hoja abriéndose' },
 };
