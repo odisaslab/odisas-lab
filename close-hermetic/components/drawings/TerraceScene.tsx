@@ -96,7 +96,7 @@ export function TerraceScene({ className = '' }: { className?: string }) {
                 sizes="(min-width: 1024px) 52vw, 100vw"
                 className="object-cover"
               />
-              {videoOk && (active || readyId === s.id) && (
+              {videoOk && e.video && (active || readyId === s.id) && (
                 <video
                   ref={(v) => {
                     vids.current[s.id] = v;
