@@ -13,7 +13,7 @@ export const RECREACION = 'Recreación orientativa';
 export const heroEscenas: Record<'sol' | 'lluvia' | 'frio' | 'noche', Escena> = {
   sol: { poster: '/escenas/hero-sol.jpg', video: '/escenas/hero-sol.mp4', alt: 'Terraza con pérgola bioclimática al sol, con las lamas orientadas' },
   lluvia: { poster: '/escenas/hero-lluvia.jpg', video: '/escenas/hero-lluvia.mp4', alt: 'La misma terraza bajo la lluvia, con las lamas cerradas' },
-  frio: { poster: '/escenas/hero-frio.jpg', alt: 'La misma terraza en invierno, con las cortinas de cristal cerradas' },
+  frio: { poster: '/escenas/hero-frio.jpg', video: '/escenas/hero-frio.mp4', alt: 'La misma terraza en invierno, con las cortinas de cristal cerradas' },
   noche: { poster: '/escenas/hero-noche.jpg', alt: 'La misma terraza de noche, con la iluminación de la pérgola encendida' },
 };
 
