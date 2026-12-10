@@ -4,9 +4,8 @@ import { services, type ServiceSlug } from '@/data/services';
 import { ServiceDrawing } from '@/components/drawings/ServiceDrawing';
 
 /**
- * Servicios como fichas que se apilan al hacer scroll (en tablet y escritorio).
- * Cada ficha tiene su color y su dibujo, que se anima al entrar en pantalla o al pasar el cursor.
- * En móvil se muestran una tras otra, sin apilado, para no tapar contenido.
+ * Servicios como fichas, una tras otra. Cada ficha tiene su color y su escena realista,
+ * que se reproduce al entrar en pantalla. Sin apilado: así ninguna ficha tapa a otra.
  */
 const tone: Record<ServiceSlug, { card: string; muted: string; chip: string; dark: boolean }> = {
   'pergolas-bioclimaticas': {
@@ -52,13 +51,9 @@ export function ServicesBento() {
           {services.map((s, i) => {
             const t = tone[s.slug];
             return (
-              <li
-                key={s.slug}
-                className="mb-5 md:sticky md:mb-8"
-                style={{ top: `calc(5.5rem + ${i * 1.25}rem)` }}
-              >
+              <li key={s.slug} data-reveal className="mb-5 md:mb-8">
                 <article
-                  className={`${t.card} ${t.dark ? 'on-dark' : ''} grid overflow-hidden shadow-[0_-12px_40px_-20px_rgb(26_29_32/0.45)] md:min-h-[min(34rem,72vh)] md:grid-cols-[1fr_1.05fr]`}
+                  className={`${t.card} ${t.dark ? 'on-dark' : ''} grid overflow-hidden md:min-h-[30rem] md:grid-cols-[1fr_1.05fr]`}
                 >
                   <div className="flex flex-col p-6 sm:p-8 lg:p-12">
                     <p className={`label flex items-center gap-3 ${t.muted}`}>

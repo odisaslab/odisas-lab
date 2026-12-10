@@ -1,8 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { RECREACION } from '@/data/escenas';
 
 const OPTIONS = [
   { modules: 2, pct: 50 },
@@ -11,22 +13,26 @@ const OPTIONS = [
   { modules: 5, pct: 80 },
 ] as const;
 
-const X0 = 72;
-const X1 = 580;
-const L = X1 - X0;
-const RAIL_Y = 120;
+/** Fotos del mismo patio: techo cerrado y abierto según el número de módulos (recreaciones). */
+const CLOSED = '/escenas/techo-cerrado.jpg';
+const PHOTO: Record<(typeof OPTIONS)[number]['modules'], string> = {
+  2: '/escenas/techo-50.jpg',
+  3: '/escenas/techo-66.jpg',
+  4: '/escenas/techo-75.jpg',
+  5: '/escenas/techo-80.jpg',
+};
 
 /**
- * Techo móvil en sección. Los módulos se recogen unos sobre otros junto a la fachada:
- * con N módulos queda cubierto 1/N y se descubre (N-1)/N. Es exactamente la lógica de las
- * aperturas que ofrece Close Hermetic (50, 66, 75 y 80 %).
+ * Techo móvil: los módulos se recogen unos sobre otros junto a la fachada. Con N módulos queda
+ * cubierto 1/N y se descubre (N-1)/N: las aperturas de 50, 66, 75 y 80 % que ofrece Close Hermetic.
+ * Cada opción se muestra con una foto realista del mismo patio, con fundido entre estados.
  */
 export function RoofConfigurator({ dark = true }: { dark?: boolean }) {
-  const [modules, setModules] = useState(4);
+  const [modules, setModules] = useState<(typeof OPTIONS)[number]['modules']>(4);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Al entrar en pantalla, el techo se abre solo una vez para enseñar el movimiento
+  // Al entrar en pantalla, el techo se abre solo una vez para enseñar el cambio
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -37,7 +43,7 @@ export function RoofConfigurator({ dark = true }: { dark?: boolean }) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          window.setTimeout(() => setOpen(true), 350);
+          window.setTimeout(() => setOpen(true), 600);
           io.disconnect();
         }
       },
@@ -48,99 +54,36 @@ export function RoofConfigurator({ dark = true }: { dark?: boolean }) {
   }, []);
 
   const pct = OPTIONS.find((o) => o.modules === modules)!.pct;
-  const l = L / modules;
+  const current = open ? PHOTO[modules] : CLOSED;
+  const layers = [CLOSED, ...OPTIONS.map((o) => PHOTO[o.modules])];
 
   return (
     <div ref={ref}>
-      <div className="overflow-hidden border border-line-dark">
-      <svg
-        viewBox="0 0 640 380"
-        className="block h-auto w-full"
+      <figure
+        className="relative aspect-[3/2] overflow-hidden border border-line-dark bg-graphite"
         role="img"
-        aria-label={`Ilustración de un techo móvil de ${modules} módulos ${open ? `abierto: ${pct} % de la superficie descubierta` : 'cerrado'}`}
+        aria-label={`${RECREACION} de un techo móvil de ${modules} módulos ${open ? `abierto: ${pct} % de la superficie descubierta` : 'cerrado'}`}
       >
-        <defs>
-          <linearGradient id="rc-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2f7fc9" />
-            <stop offset="1" stopColor="#c6e5f7" />
-          </linearGradient>
-          <linearGradient id="rc-mod" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#eef0f2" />
-            <stop offset="1" stopColor="#9aa2a8" />
-          </linearGradient>
-          <linearGradient id="rc-light" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#fff1c4" stopOpacity="0.6" />
-            <stop offset="1" stopColor="#fff1c4" stopOpacity="0.08" />
-          </linearGradient>
-        </defs>
-        <rect width="640" height="380" fill="url(#rc-sky)" />
-        <circle cx="500" cy="62" r="52" fill="#fff4c9" opacity="0.4" />
-        <circle cx="500" cy="62" r="22" fill="#fffbec" />
-        <g fill="#fff" opacity="0.85">
-          <ellipse cx="200" cy="56" rx="54" ry="12" />
-          <ellipse cx="236" cy="46" rx="30" ry="12" />
-        </g>
-        <g fill="#97a9b6" opacity="0.75">
-          <rect x="360" y="214" width="40" height="80" />
-          <rect x="410" y="186" width="34" height="108" />
-          <rect x="454" y="226" width="56" height="68" />
-          <rect x="604" y="200" width="36" height="94" />
-        </g>
-        <rect x="0" y="276" width="640" height="20" fill="#6a8256" />
-        {/* Fachada */}
-        <rect x="0" y="30" width={X0} height="270" fill="#dfdeda" />
-        <rect x="14" y="150" width="32" height="146" fill="#2b3035" />
-        <rect x="18" y="154" width="24" height="138" fill="#a9c9dd" />
-        {/* Suelo */}
-        <rect x="0" y="296" width="640" height="84" fill="#bdb7ad" />
-        <g stroke="#000" strokeOpacity="0.1" strokeWidth="1.5">
-          {Array.from({ length: 13 }).map((_, i) => (
-            <line key={i} x1={320 + (i - 6) * 28} y1="296" x2={320 + (i - 6) * 110} y2="380" />
-          ))}
-        </g>
-        {/* Sombra bajo la parte cubierta y luz bajo la parte abierta */}
-        <rect x={X0} y="296" width={X1 - X0} height="84" fill="#1a1d20" opacity="0.16" />
-        <path
-          d={`M${X0 + l} ${RAIL_Y + 6}H${X1}L${X1 - 54} 380H${X0 + l - 54}Z`}
-          fill="url(#rc-light)"
-          style={{ opacity: open ? 1 : 0, transition: 'opacity 1s, d 1s' }}
-        />
-        {/* Sofá */}
-        <rect x="200" y="262" width="180" height="32" rx="6" fill="#3a4047" />
-        <rect x="210" y="242" width="160" height="28" rx="7" fill="#e7e5df" />
-        <rect x="200" y="270" width="180" height="26" rx="6" fill="#d9d6ce" />
-        <rect x="234" y="248" width="32" height="24" rx="5" fill="var(--color-minio)" />
-        {/* Guía y pilar */}
-        <rect x={X0} y={RAIL_Y} width={X1 - X0 + 20} height="8" fill="#2b3035" />
-        <rect x={X1} y={RAIL_Y} width="20" height={300 - RAIL_Y} fill="#2b3035" />
-        <rect x={X1 + 4} y={RAIL_Y} width="3" height={300 - RAIL_Y} fill="#4a5157" />
-        {/* Módulos telescópicos: cada uno en su propio nivel de guía */}
-        {Array.from({ length: modules }).map((_, i) => (
-          <g key={`${modules}-${i}`} className="roof-module" style={{ transform: `translateX(${open ? -i * l : 0}px)` }}>
-            <rect
-              x={X0 + i * l + 2}
-              y={RAIL_Y - 10 - (modules - 1 - i) * 5}
-              width={l + 4}
-              height="10"
-              fill={i === 0 ? 'var(--color-minio)' : 'url(#rc-mod)'}
-              stroke="#2b3035"
-            />
-          </g>
+        {layers.map((src) => (
+          <Image
+            key={src}
+            src={src}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            className={`object-cover transition-opacity duration-1000 ease-out ${src === current ? 'opacity-100' : 'opacity-0'}`}
+          />
         ))}
-        {/* Etiqueta de superficie descubierta */}
-        <g style={{ opacity: open ? 1 : 0, transition: 'opacity .6s .6s' }}>
-          <g stroke="#fff" strokeWidth="1.5">
-            <line x1={X0 + l} y1="74" x2={X1} y2="74" />
-            <line x1={X0 + l} y1="66" x2={X0 + l} y2="82" />
-            <line x1={X1} y1="66" x2={X1} y2="82" />
-          </g>
-          <rect x={(X0 + l + X1) / 2 - 78} y="61" width="156" height="26" fill="#1a1d20" />
-          <text x={(X0 + l + X1) / 2} y="79" textAnchor="middle" fontSize="14" fontWeight="600" fill="#fff" style={{ fontFamily: 'var(--font-mono)' }}>
-            {pct} % DESCUBIERTO
-          </text>
-        </g>
-      </svg>
-      </div>
+        <figcaption className="label pointer-events-none absolute left-3 top-3 bg-ink/75 px-2 py-1 text-[0.65rem] text-white backdrop-blur-sm sm:left-4 sm:top-4">
+          {RECREACION}
+        </figcaption>
+        <p
+          aria-hidden
+          className="pointer-events-none absolute bottom-3 left-3 bg-ink/85 px-3 py-1.5 font-mono text-sm font-semibold text-white backdrop-blur-sm sm:bottom-4 sm:left-4"
+        >
+          {open ? `${pct} % DESCUBIERTO` : 'TECHO CERRADO'}
+        </p>
+      </figure>
 
       <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <fieldset>

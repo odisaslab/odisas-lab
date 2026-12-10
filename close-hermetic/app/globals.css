@@ -262,7 +262,6 @@
 }
 
 /* ───────────── Configurador del techo móvil ───────────── */
-.roof-module { transition: transform 1.1s var(--ease-out-quint); }
 
 .on-dark .field-error { color: #f47a70; }
 .on-dark .field-help, .on-dark .field-label .text-steel { color: var(--color-steel-light); }
