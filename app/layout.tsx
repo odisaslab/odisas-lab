@@ -28,7 +28,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Marketing, SEO y diseño web que trae clientes`,
+    default: `${site.name} · IA y automatización para empresas`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: site.locale,
     url: site.url,
-    title: `${site.name} · Marketing, SEO y diseño web que trae clientes`,
+    title: `${site.name} · IA y automatización para empresas`,
     description: site.description,
   },
   robots: { index: true, follow: true },

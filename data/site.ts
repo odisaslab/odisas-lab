@@ -18,9 +18,9 @@ function resolveSiteUrl(raw: string | undefined) {
 
 export const site = {
   name: "Odisas Lab",
-  tagline: "Marketing que mueve negocios.",
+  tagline: "Hacemos que tu empresa trabaje de forma más inteligente.",
   description:
-    "Marketing, tecnología e IA para que tu negocio se vea, crezca y convierta. SEO, Google Ads, Meta Ads y diseño web orientados a conseguir clientes.",
+    "Inteligencia artificial, automatización y desarrollo tecnológico para empresas: menos horas en tareas repetitivas, menos errores y la misma calidad en menos tiempo. También aplicaciones a medida, web y marketing digital.",
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   locale: "es_ES",
   owner: "Equipo de Odisas Lab",
@@ -66,39 +66,39 @@ export const footerNav = {
 
 /** Banda de confianza del hero */
 export const trustBarItems = [
-  "Estrategia",
-  "SEO",
-  "Google Ads",
-  "Meta Ads",
-  "Diseño web",
+  "Automatización de procesos",
   "Inteligencia artificial",
-  "Social media",
-  "Renovación web",
+  "Lectura de documentos",
+  "Integraciones",
+  "Aplicaciones a medida",
+  "Desarrollo web",
+  "Marketing digital",
 ];
 
 /** Bloque "¿Por qué Odisas Lab?" */
 export const trustPoints = [
   {
-    title: "Sin humo",
+    title: "Medimos antes de prometer",
     description:
-      "No prometemos primeras posiciones ni resultados imposibles. Explicamos qué se puede conseguir y en qué plazo.",
+      "Primero calculamos lo que cuesta hoy el proceso. Sin ese dato, cualquier cifra de ahorro sería inventada.",
   },
   {
-    title: "Estrategia antes que ejecución",
+    title: "Empezamos por un proceso",
     description:
-      "Cada acción responde a un motivo. Si no sabemos por qué se hace algo, no se hace.",
+      "Uno, funcionando y medido, antes de ampliar. Empezar por todo a la vez es la mejor forma de no terminar nada.",
   },
   {
-    title: "Datos antes que opiniones",
+    title: "Tú mantienes el control",
     description:
-      "Medimos lo que pasa en tu web y en tus campañas, y decidimos con esos datos delante.",
+      "Qué se hace solo y qué pasa por una persona antes de salir lo decides tú, y queda registrado.",
   },
   {
     title: "Tecnología con sentido",
     description:
-      "Usamos IA y herramientas digitales cuando aportan una ventaja real, no porque estén de moda.",
+      "IA y automatización donde quitan trabajo de verdad, no porque toque ponerlas.",
   },
 ];
+
 
 /**
  * Imágenes de marca.

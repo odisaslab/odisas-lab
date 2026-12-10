@@ -103,9 +103,7 @@ export function Services() {
                           : "border-hair text-mute hover:text-cream lg:border-b-hair"
                       }`}
                     >
-                      <span className="mono text-[0.7rem] tracking-widest">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                      <span className="mono text-[0.7rem] tracking-widest">{service.pillar}</span>
                       <span className="font-[family-name:var(--font-display)] text-[0.95rem] whitespace-nowrap lg:text-lg">
                         {service.name}
                       </span>
@@ -124,7 +122,7 @@ export function Services() {
 
           {/* Tramos */}
           <div className="flex flex-col">
-            {homeServices.map((service, index) => (
+            {homeServices.map((service) => (
               <article
                 key={service.id}
                 id={`servicio-${service.id}`}
@@ -132,7 +130,7 @@ export function Services() {
                 className="hair-t py-14 first:border-t-0 first:pt-0 md:py-20 lg:min-h-[48vh]"
               >
                 <p data-s-in className="mono accent text-[0.75rem] tracking-[0.18em] uppercase">
-                  {String(index + 1).padStart(2, "0")} / {String(homeServices.length).padStart(2, "0")} · {service.name}
+                  Pilar {service.pillar} / {String(homeServices.length).padStart(2, "0")} · {service.name}
                 </p>
                 <h3 data-s-in className="t-h2 mt-5 max-w-[17ch]">
                   {service.claim}
@@ -179,7 +177,7 @@ export function Services() {
                     href={`/servicios/${service.slug}`}
                     className="link-underline inline-flex items-center gap-1 text-[0.95rem] text-cream"
                   >
-                    Ver {service.name} en detalle
+                    {service.linkLabel ?? `Ver ${service.name} en detalle`}
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </Link>
                 </div>

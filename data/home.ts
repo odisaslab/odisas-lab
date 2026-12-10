@@ -2,16 +2,23 @@
  * Contenido de la home.
  *
  * Reglas de este archivo:
- *  - Ningún dato inventado: sin clientes, testimonios ni métricas que no existan.
+ *  - Ningún dato inventado: sin clientes, premios, testimonios ni métricas que no existan.
+ *  - Ningún porcentaje de ahorro inventado. Los ejemplos van etiquetados como ilustrativos.
  *  - Las métricas reales viven en data/results.ts.
  *  - `need` debe coincidir con una opción de needOptions (lib/contact.ts).
+ *
+ * Jerarquía estratégica (diciembre 2026):
+ *  01 Inteligencia artificial e integración en empresas  ← protagonista
+ *  02 Desarrollo de aplicaciones a medida
+ *  03 Diseño y desarrollo web
+ *  04 Marketing digital y publicidad                      ← peso reducido
  */
 
 export const nav = [
-  { label: "Qué hacemos", id: "que-hacemos" },
-  { label: "Servicios", id: "servicios" },
-  { label: "Proceso", id: "proceso" },
-  { label: "Sobre Odisas", id: "sobre" },
+  { label: "El problema", id: "problema" },
+  { label: "Demostración", id: "demostracion" },
+  { label: "Soluciones", id: "servicios" },
+  { label: "Cómo trabajamos", id: "proceso" },
   { label: "FAQ", id: "faq" },
 ] as const;
 
@@ -19,89 +26,107 @@ export const nav = [
 export const auditNav = { label: "Analiza tu web", short: "Analizar web", id: "analiza-tu-web" } as const;
 
 export const hero = {
-  eyebrow: "Marketing · Tecnología · IA",
-  title: "Hacemos que tu negocio se *vea,* *crezca* y *convierta.*",
+  eyebrow: "Inteligencia artificial · Automatización · Desarrollo",
+  title: "Hacemos que tu empresa trabaje de forma más *inteligente.*",
   subtitle:
-    "Marketing, tecnología e inteligencia artificial para conseguir más visibilidad, más oportunidades y más clientes.",
-  primary: "Quiero hacer crecer mi negocio",
-  secondary: "Descubrir cómo trabajamos",
-  auditLink: { lead: "¿Quieres ver cómo está tu web ahora mismo?", cta: "Analízala gratis" },
+    "Automatizamos el trabajo repetitivo e integramos inteligencia artificial en tus procesos: menos horas en tareas que no requieren criterio, menos errores y la misma calidad en menos tiempo.",
+  primary: "Quiero automatizar un proceso",
+  secondary: "Ver la demostración",
+  auditLink: { lead: "¿Tu web también necesita una revisión?", cta: "Analízala gratis" },
   assurances: [
     "Hablas con quien hace el trabajo",
+    "Empezamos por un proceso, no por un contrato largo",
     "Presupuesto cerrado antes de empezar",
-    "Respuesta en menos de 24 h laborables",
   ],
 };
 
-/** Sistema que se anima en el hero. Los indicadores son ilustrativos: no llevan cifras. */
-export const pipeline = [
-  { key: "seo", label: "SEO", caption: "Te encuentran", indicator: "Visibilidad" },
-  { key: "trafico", label: "Tráfico", caption: "Llegan a tu web", indicator: "Tráfico" },
-  { key: "web", label: "Web", caption: "Entienden y confían", indicator: null },
-  { key: "conversion", label: "Conversión", caption: "Deciden contactar", indicator: "Conversiones" },
-  { key: "clientes", label: "Clientes", caption: "Te escriben", indicator: "Leads" },
-] as const;
+/**
+ * Comparación del hero: el mismo trabajo antes y después.
+ * Es una ilustración del concepto. Los números los pone el visitante
+ * en la demostración interactiva (#demostracion), no los ponemos nosotros.
+ */
+export const heroCompare = {
+  label: "Un trabajo cualquiera, antes y después",
+  note: "Ilustración · los datos los pones tú en la demostración",
+  task: "Entra una petición de presupuesto por email",
+  before: {
+    title: "A mano",
+    steps: ["Leer el email", "Buscar precios", "Rellenar la plantilla", "Calcular importes", "Enviar y anotar"],
+  },
+  after: {
+    title: "Con Odisas Lab",
+    steps: [
+      { text: "Leer el email", gone: true },
+      { text: "Buscar precios", gone: true },
+      { text: "Rellenar la plantilla", gone: true },
+      { text: "Calcular importes", gone: true },
+      { text: "Revisar y aprobar", gone: false },
+    ],
+  },
+  outcome: "Queda la decisión. Desaparece el trámite.",
+};
 
 export const marquee = [
-  "SEO",
-  "Google Ads",
-  "Meta Ads",
-  "Diseño web",
-  "Renovación web",
-  "Redes sociales",
-  "IA y automatización",
-  "Análisis web",
+  "Automatización de procesos",
+  "IA integrada en tus herramientas",
+  "Lectura de documentos",
+  "Aplicaciones a medida",
+  "Integraciones",
+  "Desarrollo web",
+  "Marketing digital",
 ];
 
 export const problem = {
   eyebrow: "El problema",
-  title: "Tu problema probablemente no es hacer *más* marketing.",
+  title: "El problema no es que falte trabajo. Es *dónde* se va el tiempo.",
   intro:
-    "Casi nunca falta actividad. Falta que cada pieza empuje en la misma dirección. Esto es lo que vemos una y otra vez:",
+    "En casi todas las empresas con las que hablamos pasa lo mismo: hay personas cualificadas dedicando horas a tareas que no requieren criterio. Esto es lo que vemos una y otra vez:",
   items: [
     {
-      title: "Nadie encuentra tu negocio.",
-      text: "Buscan lo que vendes en Google y aparece tu competencia. Tú, no.",
-      signal: "búsquedas ▸ tu web: sin presencia",
+      title: "Lo mismo, todos los días.",
+      text: "Copiar datos de un sitio a otro, rellenar la misma plantilla, mandar el mismo correo con otro nombre.",
+      signal: "tarea repetida ▸ todas las semanas",
     },
     {
-      title: "Tu web recibe visitas, pero no contactos.",
-      text: "La gente entra, mira y se va. Nadie le ha dicho qué hacer a continuación.",
-      signal: "visitas ▸ contactos: nada",
+      title: "Tus programas no se hablan entre ellos.",
+      text: "El mismo pedido se escribe tres veces: en el email, en la hoja de cálculo y en el programa de facturación.",
+      signal: "mismo dato ▸ introducido 3 veces",
     },
     {
-      title: "Gastas en publicidad sin saber qué funciona.",
-      text: "Sin conversiones bien medidas, cada euro invertido es un acto de fe.",
-      signal: "inversión ▸ clientes: sin medir",
+      title: "Los errores aparecen tarde.",
+      text: "Un número mal copiado se descubre cuando ya está en la factura que ha recibido el cliente.",
+      signal: "error ▸ detectado: demasiado tarde",
     },
     {
-      title: "Publicas en redes, pero no entran clientes.",
-      text: "Likes y alcance que no se convierten en una sola conversación comercial.",
-      signal: "publicaciones ▸ oportunidades: 0",
+      title: "Nadie sabe en qué punto está cada cosa.",
+      text: "La información vive en la cabeza de alguien, en un chat o en una carpeta que solo esa persona encuentra.",
+      signal: "estado del trabajo ▸ visible: no",
     },
     {
-      title: "Tienes demasiadas herramientas y ninguna estrategia.",
-      text: "Cada canal va por su lado y nadie decide qué es prioritario.",
-      signal: "herramientas ▸ plan: desconectado",
+      title: "Las consultas de siempre interrumpen el trabajo de verdad.",
+      text: "Precios, plazos, horarios, documentación. Las mismas preguntas contestadas una y otra vez a mano.",
+      signal: "consultas frecuentes ▸ resueltas solas: no",
     },
     {
-      title: "Tu web está anticuada.",
-      text: "Lenta, difícil en móvil y con un aspecto que no está a la altura de tu negocio.",
-      signal: "primera impresión: pierdes la confianza",
+      title: "Has probado la IA, pero por fuera.",
+      text: "Un chat abierto en otra pestaña no es un proceso. Mientras haya que copiar y pegar, el trabajo sigue siendo tuyo.",
+      signal: "IA ▸ dentro de tu proceso: no",
     },
   ],
-  pivot: "Ahí entramos *nosotros.*",
+  pivot: "Vamos a *medirlo.*",
 };
 
 export const whatWeDo = {
-  eyebrow: "Qué hacemos",
-  title: "No hacemos marketing por *hacer* marketing.",
-  text: "Construimos sistemas digitales pensados para conseguir algo muy concreto: que más personas descubran tu negocio, confíen en él y terminen contactando o comprando.",
-  note: "Sirve para pymes, negocios locales y profesionales con un negocio real detrás.",
+  eyebrow: "Nuestras soluciones",
+  title: "Cuatro formas de hacer que tu empresa *rinda más.*",
+  text: "Empezamos por donde antes se nota: quitar trabajo repetitivo. Después construimos lo que falte —una aplicación, una web o la captación de clientes— siempre con el mismo criterio: que sirva para algo que se pueda medir.",
+  note: "No hace falta contratarlo todo. Se empieza por un proceso y se amplía cuando el primero ya está funcionando.",
 };
 
 export interface HomeService {
   id: string;
+  /** Posición en la jerarquía: 01 es el pilar principal */
+  pillar: string;
   name: string;
   claim: string;
   description: string;
@@ -112,167 +137,121 @@ export interface HomeService {
   need: string;
   /** Página de detalle (existente en /servicios/[slug]) */
   slug: string;
+  /** Texto del enlace de detalle si no vale "Ver {name} en detalle" */
+  linkLabel?: string;
   /** Sección a la que lleva el CTA si no es el formulario de contacto */
   to?: string;
 }
 
 export const homeServices: HomeService[] = [
   {
-    id: "seo",
-    name: "SEO",
-    claim: "Haz que tus clientes te encuentren cuando buscan lo que vendes.",
+    id: "ia",
+    pillar: "01",
+    name: "Inteligencia artificial",
+    claim: "Que la IA haga el trabajo que no requiere criterio.",
     description:
-      "Trabajamos tu posicionamiento para que aparezcas en Google cuando alguien busca lo que ofreces, sin depender solo de la publicidad.",
-    does: ["Auditoría y SEO técnico", "Keyword research con intención de compra", "SEO on page y SEO local", "Contenidos y arquitectura web"],
-    benefit: "Visibilidad que no desaparece cuando dejas de pagar.",
-    cta: "Quiero mejorar mi visibilidad",
-    need: "SEO",
-    slug: "seo",
+      "Integramos inteligencia artificial dentro de las herramientas que ya usas, para que lea tus documentos, conteste con tu información y escriba en tus programas sin que nadie copie nada a mano.",
+    does: [
+      "Automatización de procesos repetitivos de principio a fin",
+      "Lectura de facturas, albaranes, contratos y correos",
+      "Asistentes que contestan con la información real de tu empresa",
+      "Conexión entre las herramientas que hoy no se hablan",
+    ],
+    benefit: "Horas que vuelven a tu equipo cada semana, sin bajar la calidad.",
+    cta: "Quiero automatizar un proceso",
+    need: "Automatizar un proceso",
+    slug: "ia-y-automatizacion",
   },
   {
-    id: "google-ads",
-    name: "Google Ads",
-    claim: "Aparece delante de personas que ya están buscando tus servicios.",
+    id: "apps",
+    pillar: "02",
+    name: "Aplicaciones a medida",
+    claim: "Cuando ningún programa del mercado encaja con cómo trabajas.",
     description:
-      "Campañas pensadas para conversión, no para clics: estructura clara, medición correcta y optimización continua.",
-    does: ["Campañas de Search y Performance Max", "Remarketing y Display", "Medición de formularios, llamadas y WhatsApp", "Informe de qué se cambia y por qué"],
-    benefit: "Saber qué parte de tu inversión trae clientes y cuál no.",
-    cta: "Quiero conseguir clientes",
-    need: "Publicidad",
-    slug: "google-ads",
+      "Desarrollamos la herramienta que te falta: la que ordena tu operativa, sustituye a cinco hojas de cálculo y hace exactamente lo que tu negocio necesita.",
+    does: [
+      "Paneles de gestión y herramientas internas",
+      "Aplicaciones web y móviles",
+      "Integración con tu facturación, tu CRM y tus proveedores",
+      "Automatizaciones dentro de la propia aplicación",
+    ],
+    benefit: "Una sola herramienta en la que todo está y todo cuadra.",
+    cta: "Quiero una herramienta a medida",
+    need: "Una aplicación a medida",
+    slug: "aplicaciones-software",
   },
   {
-    id: "meta-ads",
-    name: "Meta Ads",
-    claim: "Haz que Instagram y Facebook generen oportunidades.",
+    id: "web",
+    pillar: "03",
+    name: "Diseño y desarrollo web",
+    claim: "Una web rápida, clara y hecha para que te contacten.",
     description:
-      "Publicidad en redes con segmentación, creatividades y seguimiento, orientada a captar contactos y no solo alcance.",
-    does: ["Estrategia y segmentación de audiencias", "Creatividades para captación", "Campañas de remarketing", "Optimización semanal con datos"],
-    benefit: "Llegar a quien aún no te conoce, con un mensaje que le interesa.",
-    cta: "Quiero mejorar mis campañas",
-    need: "Publicidad",
-    slug: "meta-ads",
-  },
-  {
-    id: "diseno-web",
-    name: "Diseño web",
-    claim: "Una web bonita está bien. Una web que consigue clientes es mejor.",
-    description:
-      "Webs rápidas, claras y construidas alrededor de una acción: que el visitante te contacte.",
-    does: ["UX/UI y diseño responsive", "Landing pages y webs corporativas", "Ecommerce", "Optimización de conversión (CRO)"],
+      "Webs que cargan rápido, se entienden en diez segundos y llevan al visitante a hacer algo concreto. Nuevas o renovando la que ya tienes sin perder posicionamiento.",
+    does: [
+      "Diseño y desarrollo a medida, sin plantillas genéricas",
+      "Renovación de webs antiguas y migración sin perder SEO",
+      "Velocidad, accesibilidad y buen funcionamiento en móvil",
+      "Medición desde el primer día",
+    ],
     benefit: "Una web que explica lo que haces y empuja al contacto.",
     cta: "Quiero mejorar mi web",
     need: "Mejorar mi web",
     slug: "diseno-web",
   },
   {
-    id: "renovacion-web",
-    name: "Renovación web",
-    claim: "Tu web ya existe. Lo que falta es que trabaje para ti.",
+    id: "marketing",
+    pillar: "04",
+    name: "Marketing digital",
+    claim: "Y cuando ya rindes por dentro, que te encuentren por fuera.",
     description:
-      "Analizamos la que tienes y decidimos con datos si conviene mejorarla o rehacerla, sin perder el posicionamiento ganado.",
-    does: ["Análisis de la web actual", "Detección de errores y mejora de velocidad", "Rediseño completo cuando compensa", "Migración sin perder SEO"],
-    benefit: "Una web actual, rápida y creíble sin empezar de cero.",
-    cta: "Quiero mejorar mi web",
-    need: "Mejorar mi web",
-    slug: "renovacion-web",
-  },
-  {
-    id: "social-media",
-    name: "Redes sociales",
-    claim: "No publicamos por publicar.",
-    description:
-      "Contenido con objetivo comercial: cada publicación tiene un motivo y un siguiente paso para quien la ve.",
-    does: ["Estrategia de contenidos", "Calendario editorial", "Diseño, reels y copywriting", "Gestión de perfiles"],
-    benefit: "Una presencia coherente que genera conversaciones, no solo alcance.",
-    cta: "Quiero que mis redes traigan clientes",
-    need: "Redes sociales",
-    slug: "social-media",
-  },
-  {
-    id: "ia",
-    name: "IA y automatización",
-    claim: "La IA no sustituye la estrategia. La multiplica.",
-    description:
-      "Usamos inteligencia artificial donde aporta una ventaja real: analizar más rápido, producir más y quitar tareas repetitivas.",
-    does: ["Análisis de datos y detección de patrones", "Automatización de procesos repetitivos", "Producción de contenido con revisión humana", "Optimización de campañas"],
-    benefit: "Más velocidad y mejores decisiones, con criterio humano detrás.",
-    cta: "Quiero automatizar mi marketing",
-    need: "IA / automatización",
-    slug: "analisis-web-ia",
-  },
-  {
-    id: "analisis-web",
-    name: "Análisis web",
-    claim: "Antes de gastar más, averigua qué te está frenando.",
-    description:
-      "Una revisión completa de tu web: conversión, SEO, velocidad, contenido y competencia, con un plan de mejoras priorizado.",
-    does: ["Análisis de UX y conversión", "Revisión SEO y de velocidad", "Análisis de competencia", "Plan de mejoras ordenado por impacto"],
-    benefit: "Claridad sobre dónde está el problema y qué arreglar primero.",
-    cta: "Analizar mi web gratis",
-    need: "Mejorar mi web",
-    to: "analiza-tu-web",
-    slug: "analisis-web-ia",
+      "SEO, Google Ads, Meta Ads y redes sociales con un objetivo medible. Lo hacemos, pero lo colocamos donde corresponde: después de que tu negocio funcione bien por dentro.",
+    does: [
+      "Posicionamiento SEO y SEO local",
+      "Campañas en Google y en Meta con conversiones medidas",
+      "Contenidos y redes sociales con objetivo comercial",
+      "Analítica y seguimiento de lo que trae clientes",
+    ],
+    benefit: "Más oportunidades, sabiendo cuáles vienen de dónde.",
+    cta: "Quiero conseguir más clientes",
+    need: "Conseguir más clientes",
+    slug: "seo",
+    linkLabel: "Ver todos los servicios de marketing",
   },
 ];
 
-export const journey = {
-  eyebrow: "El recorrido",
-  title: "Cada pieza tiene un trabajo. Juntas, *funcionan.*",
-  steps: [
-    { tag: "SEO", outcome: "Te encuentran", text: "Apareces cuando alguien busca lo que vendes." },
-    { tag: "Ads", outcome: "Te descubren", text: "La publicidad te pone delante de quien aún no te conoce." },
-    { tag: "Web", outcome: "Confían", text: "Una web clara y rápida que genera confianza en segundos." },
-    { tag: "Conversión", outcome: "Contactan", text: "Cada página lleva a una acción: llamar, escribir o pedir presupuesto." },
-    { tag: "Odisas", outcome: "Crecimiento", text: "Medimos, optimizamos y repetimos lo que funciona." },
-  ],
-};
-
-export const diagnostic = {
-  eyebrow: "Diagnóstico",
-  title: "No necesitas contratarlo *todo.*",
-  text: "Necesitas saber qué está frenando tu crecimiento.",
-  body: "Antes de proponerte nada, revisamos tu negocio de arriba abajo. A veces la solución es una campaña. Otras, arreglar la web. Y otras, no gastar en algo que no te compensa.",
-  modules: ["Negocio", "Mercado", "Competencia", "Web", "SEO", "Publicidad", "Conversión"],
-  foundTitle: "Oportunidades detectadas",
-  foundNote: "Ejemplos del tipo de hallazgos que buscamos. Tu análisis se hace con tus datos reales.",
-  found: [
-    { area: "Conversión", text: "Páginas que reciben visitas y no generan ningún contacto." },
-    { area: "SEO", text: "Búsquedas con intención de compra en las que no apareces." },
-    { area: "Publicidad", text: "Inversión sin conversión medida: no se sabe qué funciona." },
-    { area: "Competencia", text: "Huecos que tu competencia no está cubriendo y tú sí puedes." },
-  ],
-  cta: "Analizar mi web gratis",
-  ctaSecondary: "Analizar mi negocio",
-};
-
-export const audit = {
-  eyebrow: "Diagnóstico gratuito",
-  title: "Pega tu web. *Te decimos* qué te está costando clientes.",
-  text: "Revisamos seguridad, SEO, móvil, conversión y velocidad en menos de un minuto. Sin registro y sin letra pequeña. Después, si quieres, te enviamos el informe con cada punto explicado.",
-  bullets: ["Sin registro", "Resultado en menos de 1 minuto", "Solo datos medidos, nunca inventados"],
-};
-
+/** Pilar 01 en detalle: la IA dentro del proceso, no al lado. */
 export const ai = {
-  eyebrow: "Inteligencia artificial",
-  title: "La IA no sustituye la estrategia.",
-  giant: "LA MULTIPLICA.",
-  text: "No usamos IA porque esté de moda. La usamos cuando nos permite analizar más rápido, decidir mejor y darte una ventaja real frente a tu competencia. La estrategia y las decisiones siguen siendo humanas.",
-  inputs: ["Tu web", "Tus campañas", "Búsquedas", "Competencia"],
-  outputs: ["Patrones", "Oportunidades", "Contenido", "Campañas mejoradas"],
+  eyebrow: "Pilar 01 · Inteligencia artificial",
+  title: "La IA solo sirve si está *dentro* de tu forma de trabajar.",
+  giant: "DENTRO, NO AL LADO.",
+  text: "Un chat abierto en otra pestaña no cambia nada: alguien sigue copiando y pegando. Lo que cambia las cosas es que la IA lea tus documentos, conteste con tu información y escriba en tus programas sola. Qué se hace automático y qué pasa por una persona antes de salir lo decides tú.",
+  inputs: ["Tus correos", "Tus documentos", "Tus tarifas", "Tus programas"],
+  outputs: ["Datos ya introducidos", "Consultas contestadas", "Documentos generados", "Avisos antes del error"],
   blocks: [
-    { title: "Analizamos", text: "Procesamos datos de tu web y tus campañas para ver patrones que a mano tardarías semanas en encontrar." },
-    { title: "Automatizamos", text: "Tareas repetitivas resueltas por sistemas, para dedicar el tiempo a lo que requiere criterio." },
-    { title: "Creamos", text: "Producción más rápida de textos y creatividades, siempre revisados por una persona." },
-    { title: "Optimizamos", text: "Detectamos pronto qué campañas, páginas y mensajes rinden y cuáles hay que corregir." },
+    {
+      title: "Integramos",
+      text: "Conectamos la IA con lo que ya usas: correo, hojas de cálculo, facturación, CRM, WhatsApp. Sin cambiar de programa.",
+    },
+    {
+      title: "Automatizamos",
+      text: "El trabajo repetitivo pasa a ejecutarse solo, con reglas que tú defines y que se pueden cambiar cuando haga falta.",
+    },
+    {
+      title: "Leemos documentos",
+      text: "Facturas, albaranes, contratos y correos convertidos en datos utilizables, también si llegan escaneados.",
+    },
+    {
+      title: "Mantienes el control",
+      text: "Cada proceso queda registrado y revisable. Lo delicado se queda esperando tu aprobación, no sale solo.",
+    },
   ],
   uses: [
-    "Analizar datos",
-    "Detectar patrones",
-    "Automatizar procesos",
-    "Crear contenido",
-    "Optimizar campañas",
-    "Encontrar oportunidades",
+    "Leer documentos",
+    "Generar documentos",
+    "Contestar consultas",
+    "Conectar herramientas",
+    "Clasificar y ordenar",
+    "Avisar de errores",
   ],
 };
 
@@ -282,19 +261,86 @@ export const method = {
   link: "Ver el proceso completo",
 };
 
+/**
+ * Proyectos y casos de uso.
+ *
+ * IMPORTANTE: aquí NO hay clientes ni resultados. Son ejemplos del tipo de
+ * proceso que automatizamos, para que se entienda qué se puede hacer.
+ * Van etiquetados como ejemplos de aplicación, no como casos de cliente.
+ * Cuando haya casos reales y con permiso, van en data/results.ts.
+ */
+export const useCases = {
+  eyebrow: "Casos de uso",
+  title: "Qué tipo de trabajo *desaparece.*",
+  text: "Ejemplos de aplicación por sector, para que se vea el tipo de proceso del que hablamos. No son casos de clientes ni llevan resultados asociados.",
+  disclaimer: "Ejemplos de aplicación · no son casos de cliente ni resultados medidos",
+  items: [
+    {
+      sector: "Gestorías y despachos",
+      process: "Entrada de facturas y documentación",
+      manual: "Abrir cada documento, teclear los datos en el programa, renombrar el archivo y guardarlo en la carpeta del cliente.",
+      automated: "Los documentos se leen al llegar, los datos se vuelcan solos y el archivo se nombra y se guarda donde toca.",
+      stays: "Revisar los casos dudosos y lo que exige criterio fiscal.",
+    },
+    {
+      sector: "Instalación y obra",
+      process: "Presupuestos y partes de trabajo",
+      manual: "Buscar precios en varias listas, montar el presupuesto a mano, perseguir el parte firmado y pasarlo a facturación.",
+      automated: "El presupuesto se genera desde tu tarifa, el parte se rellena desde el móvil y la factura sale del propio parte.",
+      stays: "Decidir el precio final y los casos especiales.",
+    },
+    {
+      sector: "Comercio y retail",
+      process: "Consultas de clientes y pedidos",
+      manual: "Contestar a mano las mismas preguntas de precios, stock y horarios, y apuntar cada pedido en una hoja.",
+      automated: "Las consultas frecuentes se contestan con tu información real y cada pedido queda registrado solo.",
+      stays: "La conversación con el cliente que sí quiere comprar.",
+    },
+    {
+      sector: "Servicios profesionales",
+      process: "Seguimiento e informes",
+      manual: "Reunir datos de cada herramienta, montar la tabla, escribir el resumen y enviarlo a quien corresponda.",
+      automated: "Los datos se recogen automáticamente, el informe se genera y se envía en la fecha que marques.",
+      stays: "Interpretar lo que dicen los números y decidir.",
+    },
+  ],
+  cta: "Quiero ver mi caso",
+};
+
+/** Pilar 04: marketing con peso reducido, al final del recorrido. */
+export const marketing = {
+  eyebrow: "Pilar 04 · Marketing digital",
+  title: "También hacemos que te encuentren.",
+  text: "Es lo que más tiempo llevamos haciendo y seguimos haciéndolo bien. Pero va después: primero que tu negocio rinda por dentro, luego traer más trabajo a la puerta.",
+  items: [
+    { name: "SEO y SEO local", text: "Aparecer cuando buscan lo que vendes, sin pagar por cada clic.", slug: "seo" },
+    { name: "Google Ads", text: "Campañas medidas, no clics sueltos.", slug: "google-ads" },
+    { name: "Meta Ads", text: "Captación en Instagram y Facebook con seguimiento real.", slug: "meta-ads" },
+    { name: "Redes sociales", text: "Contenido con objetivo comercial, no por rellenar el calendario.", slug: "social-media" },
+  ],
+  cta: "Quiero conseguir más clientes",
+};
+
+export const audit = {
+  eyebrow: "Diagnóstico gratuito",
+  title: "Pega tu web. *Te decimos* qué te está costando clientes.",
+  text: "Revisamos seguridad, SEO, móvil, conversión y velocidad en menos de un minuto. Sin registro y sin letra pequeña. Después, si quieres, te enviamos el informe con cada punto explicado.",
+  bullets: ["Sin registro", "Resultado en menos de 1 minuto", "Solo datos medidos, nunca inventados"],
+};
+
 export const about = {
   eyebrow: "Sobre Odisas Lab",
   title: "No vas a hablar con una agencia grande.",
   title2: "Vas a hablar con el equipo que hace *el trabajo.*",
   text: [
-    "Odisas Lab es un equipo pequeño. Las personas que analizan tu negocio, diseñan la estrategia y la ejecutan son las mismas con las que hablas. Sin comerciales que prometen y equipos que no se enteran.",
+    "Odisas Lab es un equipo pequeño. Las personas que analizan tus procesos, diseñan la solución y la construyen son las mismas con las que hablas. Sin comerciales que prometen y equipos que después no se enteran.",
     "Trabajamos con pocos proyectos a la vez, y por eso cada uno se atiende de verdad.",
   ],
   pillars: [
     { title: "Trato directo", text: "Preguntas algo y te responde quien tiene la respuesta." },
-    { title: "Estrategia a medida", text: "Cada negocio tiene su mercado, su competencia y su margen. El plan parte de ahí." },
-    { title: "Datos antes que opiniones", text: "Medimos lo que pasa y decidimos con los números delante." },
-    { title: "Tecnología con sentido", text: "IA y herramientas solo cuando aportan una ventaja real." },
+    { title: "Empezamos pequeño", text: "Un proceso, funcionando y medido, antes de ampliar a los demás." },
+    { title: "Datos antes que opiniones", text: "Medimos el tiempo real que cuesta algo antes y después." },
+    { title: "Tecnología con sentido", text: "IA y automatización donde quitan trabajo de verdad, no porque toque." },
   ],
   chainBig: ["Tú", "Comercial", "Gestor de cuenta", "Equipo"],
   chainSmall: ["Tú", "El equipo de Odisas"],
@@ -302,30 +348,29 @@ export const about = {
 };
 
 export const midCta = {
-  title: "¿Y si analizamos tu *negocio?*",
-  text: "Cuéntanos qué haces, qué quieres conseguir y qué crees que está fallando.",
+  title: "¿Y si empezamos por *un* proceso?",
+  text: "Cuéntanos qué tarea os está comiendo las horas. Te decimos si se puede automatizar y qué haría falta.",
   button: "QUIERO HABLAR CON ODISAS",
 };
 
 export const finalCta = {
-  title: "Tu próximo cliente puede estar buscándote *ahora mismo.*",
-  text: "La pregunta es si te va a encontrar a ti o a tu competencia.",
+  title: "Mañana vuelve a tocar esa misma *tarea.*",
+  text: "O no. Esa es toda la diferencia.",
   primary: "HABLEMOS",
   secondary: "WHATSAPP",
 };
 
 export const form = {
   eyebrow: "Contacto",
-  title: "Cuéntanos tu caso. Nosotros hacemos *el resto.*",
+  title: "Cuéntanos qué proceso os quita tiempo. Nosotros hacemos *el resto.*",
   text: "Tres pasos, menos de un minuto. Revisamos tu situación antes de contestar y te respondemos en menos de 24 horas laborables.",
   needs: [
-    { value: "Conseguir más clientes", label: "Conseguir más clientes" },
+    { value: "Automatizar un proceso", label: "Automatizar un proceso" },
+    { value: "Integrar IA en mi empresa", label: "Integrar IA en mi empresa" },
+    { value: "Una aplicación a medida", label: "Una aplicación a medida" },
     { value: "Mejorar mi web", label: "Mejorar mi web" },
-    { value: "SEO", label: "SEO" },
-    { value: "Publicidad", label: "Publicidad" },
-    { value: "Redes sociales", label: "Redes sociales" },
-    { value: "IA / automatización", label: "IA / automatización" },
+    { value: "Conseguir más clientes", label: "Conseguir más clientes" },
     { value: "No lo tengo claro", label: "No lo tengo claro" },
   ],
-  submit: "QUIERO QUE ANALICÉIS MI NEGOCIO",
+  submit: "QUIERO QUE ANALICÉIS MI CASO",
 };

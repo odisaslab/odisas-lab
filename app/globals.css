@@ -307,13 +307,13 @@
 
   /* Tipografía de la home */
   .t-mega {
-    font-size: clamp(2.7rem, 9.4vw, 9.5rem);
+    font-size: clamp(2.6rem, 7.6vw, 7.2rem);
     line-height: 0.95;
     letter-spacing: -0.045em;
     font-weight: 600;
   }
   .t-h1 {
-    font-size: clamp(2.5rem, 7.4vw, 7rem);
+    font-size: clamp(2.3rem, 5.9vw, 5.6rem);
     line-height: 0.98;
     letter-spacing: -0.045em;
     font-weight: 600;
@@ -990,4 +990,107 @@ h1[data-hero-title] .accent {
   100% {
     background-position: 0% 0;
   }
+}
+
+/* ==========================================================================
+   DEMOSTRACIÓN INTERACTIVA (#demostracion)
+   El motivo visual de la web: una lista de pasos de la que desaparecen filas.
+   ========================================================================== */
+
+/* Cada paso entra escalonado al cambiar de proceso (la lista se remonta) */
+.sim-row {
+  animation: sim-row-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes sim-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mandos del simulador */
+.sim-field {
+  min-width: 0;
+}
+
+.sim-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid var(--color-hair);
+  color: var(--color-cream);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.sim-step:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-ink);
+}
+
+.sim-number {
+  width: 4.5rem;
+  border: 1px solid var(--color-hair);
+  border-radius: 8px;
+  background: var(--color-ink-2);
+  padding: 0.4rem 0.3rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--color-cream);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.sim-number::-webkit-outer-spin-button,
+.sim-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Deslizador: barra fina y tirador naranja, sin depender del estilo del sistema */
+.sim-range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 1.5rem;
+  background: transparent;
+  cursor: ew-resize;
+}
+.sim-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-hair);
+}
+.sim-range::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-hair);
+}
+.sim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: -0.43rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  border: 3px solid var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+.sim-range::-moz-range-thumb {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  border: 3px solid var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-primary);
 }

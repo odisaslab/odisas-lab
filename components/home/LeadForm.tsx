@@ -198,6 +198,8 @@ export function LeadForm({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
           data-reveal
           className={`rounded-[24px] border border-hair bg-ink-2 p-6 md:p-10 ${showIntro ? "" : "lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-2xl"}`}
         >
+          {/* En /contacto el título es un h1: sin este h2 se saltaría del h1 a los h3 de cada paso */}
+          {titleAs === "h1" ? <h2 className="sr-only">Formulario de contacto</h2> : null}
           {status === "sent" ? (
             <div role="status">
               <span className="flex size-12 items-center justify-center rounded-full bg-primary text-ink">

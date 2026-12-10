@@ -25,8 +25,8 @@ export function Footer() {
           <div>
             <Logo invert />
             <p className="mt-5 max-w-xs text-[0.95rem] text-white/60">
-              {site.tagline} Estrategia, ejecución y tecnología para negocios que
-              quieren crecer.
+              {site.tagline} Inteligencia artificial, automatización y desarrollo
+              tecnológico para hacer más con los mismos recursos.
             </p>
             <div className="mt-6 flex flex-col items-start gap-2 text-[0.95rem]">
               {contact.email ? (
